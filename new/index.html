@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoàng Văn Long - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Tin nhắn đã gửi thành công!</span>
+    </div>
+
+    <nav>
+        <div class="logo">HV.Long</div>
+        <div class="nav-links">
+            <a href="#tab-section" onclick="switchTab('projects')">Dự án</a>
+            <a href="#tab-section" onclick="switchTab('skills')">Kỹ năng</a>
+            <a href="#tab-section" onclick="switchTab('journey')">Hành trình</a>
+            <a href="#featured-activities">Hoạt động nổi bật</a>
+            <a href="#contact">Liên hệ</a>
+        </div>
+        
+        <div class="nav-actions">
+            <div class="language-switcher" role="group" aria-label="Chọn ngôn ngữ">
+                <button type="button" class="language-btn active" data-lang="vi" aria-pressed="true">VI</button>
+                <button type="button" class="language-btn" data-lang="en" aria-pressed="false">ENG</button>
+            </div>
+            <div class="view-counter-box" title="Tổng số lượt mở trang thực tế">
+                <i class="fas fa-eye"></i>
+                <span id="visit-count">Đang tải...</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content fade-reveal">
+            <span class="tag-pill">Web Developer / AI engineer</span>
+            <h1><span class="gradient-text">Hoàng Văn Long</span></h1>
+            <p class="text-effect hero-typewriter" id="hero-intro">Xin chào, mình là Long - Mình hiện là sinh viên năm cuối theo học chuyên về Fullstack Developer với Java Spring Boot/React,NextJs và các giải pháp Computer Vision AI ứng dụng. Mình đam mê xây dựng hệ thống Microservices, tối ưu hóa hiệu năng và tích hợp trí tuệ nhân tạo vào sản phẩm thực tế.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Liên hệ ngay</a>
+                <a href="#featured-activities" class="btn btn-outline">Xem hoạt động</a>
+            </div>
+        </div>
+        
+        <div class="hero-visual fade-reveal">
+            <div class="avatar-container" id="avatarContainer" onclick="toggleAvatar()">
+                <div class="avatar-card">
+                    <div class="avatar-face avatar-front">
+                        <img src="./images/avt.jpg" class="hero-img" onerror="this.src='https://via.placeholder.com/350?text=Avatar'" alt="Avatar Front">
+                    </div>
+                    <div class="avatar-face avatar-back">
+                        <img src="./images/avt1.jpg" class="hero-img" onerror="this.src='https://via.placeholder.com/350?text=Avatar+Alt'" alt="Avatar Back">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-section" class="section-container">
+        <div class="tab-controls fade-reveal">
+            <div class="tab-btn active" onclick="switchTab('projects')"><i class="fas fa-code"></i> Dự án</div>
+            <div class="tab-btn" onclick="switchTab('skills')"><i class="fas fa-tools"></i> Kỹ năng</div>
+            <div class="tab-btn" onclick="switchTab('journey')"><i class="fas fa-history"></i> Hành trình</div>
+        </div>
+
+        <div id="projects" class="tab-panel active">
+            <div class="grid-layout">
+                <div class="card fade-reveal">
+                    <div class="card-img-wrap">
+                        <img src="./images/image copy.png" onerror="this.src='./images/image copy.png'">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Snack Sales Fullstack</h3>
+                        <p class="card-desc text-effect">Hệ thống bán đồ ăn vặt: giỏ hàng, thanh toán, admin quản lý. Áp dụng SOLID, Design Patterns.</p>
+                        <button class="details-btn" onclick="openModal('snack')">Xem chi tiết</button>
+                    </div>
+                </div>
+
+                <div class="card fade-reveal">
+                    <div class="card-img-wrap">
+                        <img src="./images/Home_DuhocTaiWan.jpg" onerror="this.src='./images/Home_DuhocTaiWan.jpg'">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Hệ thống Du học Huy Hoàng</h3>
+                        <p class="card-desc text-effect">Quản lý hồ sơ du học tập trung, export báo cáo, tìm kiếm Elasticsearch.</p>
+                        <button class="details-btn" onclick="openModal('huyhoang')">Xem chi tiết</button>
+                    </div>
+                </div>
+
+                <div class="card fade-reveal">
+                    <div class="card-img-wrap">
+                        <img src="./images/Computer vision.jpg" onerror="this.src='./images/Computer vision.jpg'">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">AI Computer Vision OCR</h3>
+                        <p class="card-desc text-effect">Hệ thống trích xuất thông tin thẻ sinh viên bằng Deep Learning & OpenCV.</p>
+                        <button class="details-btn" onclick="openModal('ai-vision')">Xem chi tiết</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="extra-projects" class="grid-layout projects-hidden">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./images/imgAndroid1.jpg" onerror="this.src='./images/imgAndroid1.jpg'">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Android Quiz App</h3>
+                        <p class="card-desc text-effect">Ứng dụng thi trắc nghiệm trên Android với ngân hàng câu hỏi đa dạng và tính năng chấm điểm.</p>
+                        <button class="details-btn" onclick="openModal('quiz')">Xem chi tiết</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./images/imgApartment1.png" onerror="this.src='./images/imgApartment1.png'">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Apartment Management</h3>
+                        <p class="card-desc text-effect">Phần mềm quản lý chung cư: cư dân, căn hộ, phí dịch vụ. Xây dựng bằng Java Swing.</p>
+                        <button class="details-btn" onclick="openModal('apartment')">Xem chi tiết</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./images/imgSmartStudent.jpg" onerror="this.src='./images/imgSmartStudent.jpg'">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Smart Student Scan</h3>
+                        <p class="card-desc text-effect">Hệ thống điểm danh thông minh nhận diện khuôn mặt với React, TypeScript và Face-API.</p>
+                        <button class="details-btn" onclick="openModal('smartstudent')">Xem chi tiết</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="show-more-container">
+                <button class="btn-show-more" id="toggleBtn" onclick="toggleProjects()">
+                    Xem thêm dự án <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="skills" class="tab-panel">
+            <div class="skill-category">
+                <h3>Backend Professional</h3>
+                <div class="skills-grid">
+                    <div class="skill-box"><i class="fab fa-java skill-icon" style="color:#f89820"></i><div>Java Core</div></div>
+                    <div class="skill-box"><i class="fas fa-leaf skill-icon" style="color:#6db33f"></i><div>Spring Boot 3</div></div>
+                    <div class="skill-box"><i class="fas fa-cubes skill-icon" style="color:#2496ed"></i><div>Microservices</div></div>
+                    <div class="skill-box"><i class="fab fa-docker skill-icon" style="color:#0db7ed"></i><div>Docker</div></div>
+                    <div class="skill-box"><i class="fas fa-server skill-icon" style="color:#d80027"></i><div>Redis</div></div>
+                    <div class="skill-box"><i class="fas fa-database skill-icon" style="color:#00758f"></i><div>MySQL/Postgres</div></div>
+                </div>
+            </div>
+            
+            <div class="skill-category">
+                <h3>AI & Data Science</h3>
+                <div class="skills-grid">
+                    <div class="skill-box"><i class="fab fa-python skill-icon" style="color:#306998"></i><div>Python</div></div>
+                    <div class="skill-box"><i class="fas fa-eye skill-icon" style="color:#ff5722"></i><div>OpenCV</div></div>
+                    <div class="skill-box"><i class="fas fa-brain skill-icon" style="color:#00a67e"></i><div>AI Integration</div></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Fullstack & Tools</h3>
+                <div class="skills-grid">
+                    <div class="skill-box"><i class="fab fa-js skill-icon" style="color:#f7df1e"></i><div>JavaScript</div></div>
+                    <div class="skill-box"><i class="fab fa-node-js skill-icon" style="color:#68a063"></i><div>NodeJS</div></div>
+                    <div class="skill-box"><i class="fab fa-react skill-icon" style="color:#61dafb"></i><div>NextJS</div></div>
+                    <div class="skill-box"><i class="fas fa-code-branch skill-icon" style="color:#f05032"></i><div>Git/CI-CD</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="journey" class="tab-panel">
+            <div class="timeline">
+                <div class="timeline-item fade-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span style="color:var(--secondary); font-weight:700; font-size:0.85rem;">2019 - 2022</span>
+                        <h3 style="color:white; margin-bottom: 5px;">Học chương trình thpt tại THPT Kim Xuyên</h3>
+                        <p class="text-effect" style="color:var(--text-sub); margin-bottom:10px;">Kết quả học tập tốt, rèn luyện kỹ năng sống, đạo đức vững vàng, Tích cực tham gia các hoạt động ngoại khóa.</p>
+                        <button class="slide-btn" onclick="openModal('thpt')">Xem thêm >></button>
+                    </div>
+                </div>
+                <div class="timeline-item fade-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span style="color:var(--secondary); font-weight:700; font-size:0.85rem;">2022 - Nay</span>
+                        <h3 style="color:white; margin-bottom: 5px;">Học tập tại Đại học Công nghệ Đông Á</h3>
+                        <p class="text-effect" style="color:var(--text-sub); margin-bottom:10px;">GPA 3.0/4.0, đạt thành tích cao ở các cuộc thi nghiên cứu khoa học, Đoàn viên BCH đoàn trường tích cực tham gia các sự kiện của khoa/trường tổ chức.</p>
+                        <button class="slide-btn" onclick="openModal('eaut')">Xem thêm >></button>
+                    </div>
+                </div>
+                <div class="timeline-item fade-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span style="color:var(--secondary); font-weight:700; font-size:0.85rem;">06/2025 - 12/2025</span>
+                        <h3 style="color:white; margin-bottom: 5px;">Huy Hoàng Overseas Study</h3>
+                        <p class="text-effect" style="color:var(--text-sub); margin-bottom:10px;">Vị trí: Web Developer & Data Intern. Tham gia phát triển hệ thống và quản lý dữ liệu.</p>
+                        <button class="slide-btn" onclick="openModal('intern_huyhoang')">Xem thêm >></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured-activities">
+        <h2 class="section-title">Hoạt động Nổi bật</h2>
+        <div class="slider-container" id="slider-container">
+            <button class="slider-arrow left" onclick="boostSpeed(1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-arrow right" onclick="boostSpeed(-1)"><i class="fas fa-chevron-right"></i></button>
+            
+            <div class="slider-track" id="track">
+                <div class="slide-item">
+                    <img src="./images/imgDHDBTQ.jpg" class="slide-img">
+                    <div class="slide-content">
+                        <div class="slide-title">Đại hội Đoàn Toàn quốc</div>
+                        <p class="text-effect" style="color:#aaa; font-size:0.85rem;">Vinh dự tham gia là đại biểu sinh viên tham dự đại hội. trao đổi và học hỏi kinh nghiệm giữa các đoàn viên đại biểu ưu tú.</p>
+                        <button class="slide-btn" onclick="openModal('doanhoi')">Xem chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <img src="./images/imgSkPCCC.jpg" class="slide-img">
+                    <div class="slide-content">
+                        <div class="slide-title">Tham gia học tập trải nghiệm phòng cháy chữa cháy</div>
+                        <p class="text-effect" style="color:#aaa; font-size:0.85rem;">Tham gia học tập trải nghiệm phòng cháy chữa cháy tại Cục cảnh sát phòng cháy chữa cháy và cứu nạn cứu hộ</p>
+                        <button class="slide-btn" onclick="openModal('pccc')">Xem chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                
+                <div class="slide-item">
+                    <img src="./images/imgSkHoicho.jpg" class="slide-img">
+                    <div class="slide-content">
+                        <div class="slide-title">Sinh viên tình nguyện tham gia và hỗ trợ Hội chợ Xuân Chùa Định Quán 2025</div>
+                        <p class="text-effect" style="color:#aaa; font-size:0.85rem;">Tham gia các hoạt động tại hội chợ, hỗ trợ công tác chuẩn bị đồ tại các gian hàng.</p>
+                        <button class="slide-btn" onclick="openModal('hoicho')">Xem chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <img src="./images/imgCNDA1.jpg" class="slide-img">
+                    <div class="slide-content">
+                        <div class="slide-title">Tham gia cuộc thi nghiên cứu khoa học "VietFuture"</div>
+                        <p class="text-effect" style="color:#aaa; font-size:0.85rem;">ham gia nghiên cứu, xây dựng ý tưởng và phát triển sản phẩm theo định hướng đổi mới sáng tạo, ứng dụng công nghệ vào giải quyết các vấn đề thực tiễn,</p>
+                        <button class="slide-btn" onclick="openModal('cuocthi')">Xem chi tiết <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-container">
+        <h2 class="section-title">Liên Hệ & Kết Nối</h2>
+        <p class="text-effect" style="text-align:center; color:var(--text-sub); margin-bottom:40px; font-size:1.1rem; line-height:1.6;">Sẵn sàng thảo luận dự án, hợp tác. Liên hệ để trò chuyện!</p>
+        
+        <div class="contact-grid fade-reveal" id="contactGrid">
+            <a href="tel:0364892903" class="contact-card">
+                <i class="fas fa-phone-alt c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">Gọi ngay</h4>
+                <p style="color:var(--text-sub);">0364 892 903</p>
+            </a>
+            <a href="mailto:hvlongg@gmail.com" class="contact-card">
+                <i class="fas fa-envelope c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">Email</h4>
+                <p style="color:var(--text-sub);">hvlongg@gmail.com</p>
+            </a>
+            <a href="https://github.com/HvLonggg" target="_blank" class="contact-card">
+                <i class="fab fa-github c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">Github</h4>
+                <p style="color:var(--text-sub);">HvLonggg</p>
+            </a>
+            <a href="https://www.linkedin.com/in/hvlonggg/" class="contact-card">
+                <i class="fab fa-linkedin c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">LinkedIn</h4>
+                <p style="color:var(--text-sub);">Hoàng Văn Long</p>
+            </a>
+            <a href="https://www.facebook.com/hvlonggg" class="contact-card" target="_blank">
+                <i class="fab fa-facebook c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">Facebook</h4>
+                <p style="color:var(--text-sub);">Long</p>
+            </a>
+            <a href="https://zalo.me/0364892903" class="contact-card" target="_blank">
+                <i class="fas fa-comment-dots c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">Zalo</h4>
+                <p style="color:var(--text-sub);">Hoàng Long</p>
+            </a>
+            <a href="https://www.instagram.com/hvlonggg/" class="contact-card" target="_blank">
+                <i class="fab fa-instagram c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">Instagram</h4>
+                <p style="color:var(--text-sub);">i am Long</p>
+            </a>
+            <a href="sms:0364892903" class="contact-card">
+                <i class="fas fa-sms c-icon"></i>
+                <h4 style="color:white; margin-bottom:5px;">SMS</h4>
+                <p style="color:var(--text-sub);">Liên hệ qua SMS</p>
+            </a>
+        </div>
+
+        <form class="contact-form fade-reveal" onsubmit="sendMessage(event)" novalidate>
+            <h3 style="color:white; margin-bottom: 20px;">Gửi tin nhắn</h3>
+            <p class="text-effect" style="color:var(--text-sub); margin-bottom:20px; font-size:0.95rem;">Để lại thông tin, tôi sẽ phản hồi nhanh!</p>
+            <input type="text" id="c-name" class="form-input" placeholder="Tên của bạn..." autocomplete="name" required>
+            <input type="email" id="c-email" class="form-input" placeholder="Email..." autocomplete="email" required>
+            <textarea id="c-msg" class="form-input" rows="5" placeholder="Nội dung..." required></textarea>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Gửi tin nhắn</button>
+        </form>
+    </section>
+
+    <footer style="text-align:center; padding:30px; border-top:1px solid var(--border); color:#666; font-size:0.9rem;">
+        Hoàng Văn Long Backend Developer / AI Engineer ❤️
+    </footer>
+
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></div>
+            <div class="modal-img-section">
+                <div class="modal-img-main-wrap" id="modalImgWrap">
+                    <img src="" id="m-img" class="modal-img-top">
+                    <div class="fullscreen-icon" onclick="openFullscreen()">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="modal-gallery" id="m-gallery"></div>
+            </div>
+            <div class="modal-content">
+                <h2 id="m-title" style="color:white; font-size:2rem; margin-bottom:15px; font-weight:800; line-height: 1.2;">Title</h2>
+                <div id="m-desc" style="color:var(--text-sub); line-height:1.6; margin-bottom:20px; font-size:1.05rem;"></div>
+                
+                <h4 id="header-tech" style="color:white; margin-bottom:10px;">Công nghệ</h4>
+                <div id="m-tech" style="margin-bottom:20px;"></div>
+                
+                <h4 id="header-features" style="color:white; margin-bottom:10px;">Tính năng nổi bật</h4>
+                <ul class="feature-list" id="m-features" style="margin-bottom:20px;"></ul>
+                
+                <h4 id="header-result" style="color:white; margin-bottom:10px;">Kết quả</h4>
+                <div id="m-result" style="color:var(--text-sub); line-height:1.6; font-size:0.95rem;"></div>
+                
+                <div id="m-extra" style="margin-top:30px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fullscreenOverlay" class="fullscreen-overlay">
+        <div class="fullscreen-close" onclick="closeFullscreen()">
+            <i class="fas fa-times"></i>
+        </div>
+        <img src="" id="fullscreenImg" alt="Fullscreen Image">
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

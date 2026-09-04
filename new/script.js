@@ -132,18 +132,27 @@ function toggleAvatar() {
     if (isFlipped) {
         // Nếu đang lật (đang ở mặt sau), lật lại ngay lập tức
         avatarContainer.classList.remove('flipped');
+        avatarContainer.setAttribute('aria-pressed', 'false');
         if (avatarTimer) clearTimeout(avatarTimer);
     } else {
         // Nếu chưa lật (ở mặt trước), lật sang mặt sau
         avatarContainer.classList.add('flipped');
+        avatarContainer.setAttribute('aria-pressed', 'true');
         
         // Đặt timer 8 giây để tự động lật lại
         if (avatarTimer) clearTimeout(avatarTimer);
         avatarTimer = setTimeout(() => {
             avatarContainer.classList.remove('flipped');
+            avatarContainer.setAttribute('aria-pressed', 'false');
         }, 8000); // 8000ms = 8s
     }
 }
+
+avatarContainer?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    toggleAvatar();
+});
 
 // ==========================================
 // 3. DỮ LIỆU DỰ ÁN & HOẠT ĐỘNG

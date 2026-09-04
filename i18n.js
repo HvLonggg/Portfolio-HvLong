@@ -3,7 +3,19 @@
 
     const messages = {
         vi: {
-            hero_intro: 'Xin chào, mình là Long - Mình hiện là sinh viên năm cuối theo học chuyên về Fullstack Developer với Java Spring Boot/React,NextJs và các giải pháp Computer Vision AI ứng dụng. Mình đam mê xây dựng hệ thống Microservices, tối ưu hóa hiệu năng và tích hợp trí tuệ nhân tạo vào sản phẩm thực tế.',
+            hero_badge: 'Software Engineer / AI Solutions Engineer',
+            hero_name: 'Hoàng Văn Long',
+            hero_intro: 'Xin chào, mình là Long — hiện đang làm việc trong lĩnh vực Kỹ thuật phần mềm và Giải pháp Trí tuệ nhân tạo (AI) cho doanh nghiệp. Mình tập trung xây dựng, tối ưu hiệu năng và tích hợp các giải pháp AI vào những sản phẩm, hệ thống thực tế, hướng đến việc giải quyết các bài toán nghiệp vụ và tạo ra giá trị thực cho doanh nghiệp.',
+            hero_contact: 'Liên hệ ngay',
+            hero_activities: 'Xem hoạt động',
+            hero_avatar_toggle: 'Chuyển đổi ảnh đại diện',
+            hero_avatar_front_alt: 'Ảnh đại diện chính của Hoàng Văn Long',
+            hero_avatar_back_alt: 'Ảnh đại diện thứ hai của Hoàng Văn Long',
+            footer_text: 'Hoàng Văn Long ❤️',
+            reload_home: 'Tải lại trang chủ',
+            skills_software: 'Công nghệ phần mềm',
+            skills_ai_vision: 'AI & Xử lý ảnh',
+            skills_tools: 'Công cụ',
             loading: 'Đang tải...',
             counter_unavailable: 'Không thể kết nối máy chủ bộ đếm',
             zoom_project: 'Phóng to ảnh dự án',
@@ -28,7 +40,19 @@
             email_footer: 'Tin nhắn này được soạn từ Portfolio Website.'
         },
         en: {
-            hero_intro: 'Hi, I’m Long — a final-year student specializing in Fullstack Development with Java Spring Boot, React, Next.js, and applied Computer Vision AI solutions. I enjoy building microservice systems, optimizing performance, and integrating artificial intelligence into real-world products.',
+            hero_badge: 'Software Engineer / AI Solutions Engineer',
+            hero_name: 'Hoang Van Long',
+            hero_intro: 'Hi, I’m Long — currently working in Software Engineering and Artificial Intelligence (AI) solutions for businesses. I focus on building, optimizing performance, and integrating AI solutions into real-world products and systems to solve business challenges and create tangible value for organizations.',
+            hero_contact: 'Contact Me',
+            hero_activities: 'View Activities',
+            hero_avatar_toggle: 'Switch profile photo',
+            hero_avatar_front_alt: 'Primary profile photo of Hoang Van Long',
+            hero_avatar_back_alt: 'Alternate profile photo of Hoang Van Long',
+            footer_text: 'Hoang Van Long ❤️',
+            reload_home: 'Reload homepage',
+            skills_software: 'Software Technologies',
+            skills_ai_vision: 'AI & Computer Vision',
+            skills_tools: 'Tools',
             loading: 'Loading...',
             counter_unavailable: 'Unable to connect to the visitor counter server',
             zoom_project: 'Enlarge project image',
@@ -98,6 +122,7 @@
         'Liên hệ qua SMS': 'Contact via SMS',
         'Gửi tin nhắn': 'Send Message',
         'Để lại thông tin, tôi sẽ phản hồi nhanh!': 'Leave your details and I’ll get back to you soon!',
+        'Hoàng Văn Long ❤️': 'Hoang Van Long ❤️',
         'Hoàng Văn Long Backend Developer / AI Engineer ❤️': 'Hoang Van Long — Backend Developer / AI Engineer ❤️',
         'Hoàng Văn Long Backend Developer❤️': 'Hoang Van Long — Backend Developer ❤️',
         'Công nghệ': 'Technologies',
@@ -228,7 +253,7 @@
             acceptNode(node) {
                 const parent = node.parentElement;
                 if (!parent || ['SCRIPT', 'STYLE'].includes(parent.tagName)) return NodeFilter.FILTER_REJECT;
-                if (parent.closest('.language-switcher') || parent.id === 'hero-intro') return NodeFilter.FILTER_REJECT;
+                if (parent.closest('.language-switcher, [data-i18n]') || parent.id === 'hero-intro') return NodeFilter.FILTER_REJECT;
                 return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
             }
         });
@@ -247,10 +272,14 @@
     function translateRawText(rawText, language) {
         if (language === 'vi') return rawText;
         const core = rawText.trim();
-        if (!textEn[core]) return rawText;
+        // HTML formatter có thể ngắt một câu qua nhiều dòng; chuẩn hóa khoảng trắng
+        // giúp bản dịch vẫn khớp mà không phụ thuộc cách trình bày mã nguồn.
+        const normalizedCore = core.replace(/\s+/g, ' ');
+        const translation = textEn[core] || textEn[normalizedCore];
+        if (!translation) return rawText;
         const leading = rawText.match(/^\s*/)?.[0] || '';
         const trailing = rawText.match(/\s*$/)?.[0] || '';
-        return `${leading}${textEn[core]}${trailing}`;
+        return `${leading}${translation}${trailing}`;
     }
 
     function tFor(language, key, ...args) {
@@ -265,6 +294,24 @@
     function localizeItem(key, originalItem) {
         if (currentLanguage === 'vi' || !dataEn[key]) return originalItem;
         return { ...originalItem, ...dataEn[key] };
+    }
+
+    function applyExplicitTranslations() {
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+            element.textContent = t(element.dataset.i18n);
+        });
+
+        const attributeBindings = {
+            'data-i18n-alt': 'alt',
+            'data-i18n-aria-label': 'aria-label',
+            'data-i18n-title': 'title'
+        };
+
+        Object.entries(attributeBindings).forEach(([dataAttribute, targetAttribute]) => {
+            document.querySelectorAll(`[${dataAttribute}]`).forEach((element) => {
+                element.setAttribute(targetAttribute, t(element.getAttribute(dataAttribute)));
+            });
+        });
     }
 
     function applyLanguage(language, persist = true) {
@@ -285,8 +332,7 @@
                 element.setAttribute(attribute, currentLanguage === 'en' ? (attributeEn[original] || original) : original);
             });
 
-            const intro = document.getElementById('hero-intro');
-            if (intro) intro.textContent = t('hero_intro');
+            applyExplicitTranslations();
 
             document.querySelectorAll('.language-btn').forEach((button) => {
                 const active = button.dataset.lang === currentLanguage;

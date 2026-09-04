@@ -42,6 +42,7 @@
 
         a { text-decoration: none; color: inherit; transition: 0.3s; }
         ul { list-style: none; }
+        h1, h2, h3, h4 { text-wrap: balance; }
 
         .fade-reveal {
             opacity: 0; filter: blur(10px); transform: translateY(30px);
@@ -210,6 +211,12 @@
             perspective: 1000px; /* Tạo chiều sâu */
         }
 
+        .avatar-container:focus-visible {
+            outline: 3px solid var(--secondary);
+            outline-offset: 8px;
+            border-radius: 50%;
+        }
+
         .avatar-card {
             width: 100%; height: 100%;
             position: relative;
@@ -349,7 +356,7 @@
             }
         }
         .card-body { padding: 25px; flex: 1; display: flex; flex-direction: column; }
-        .card-title { font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 10px; }
+        .card-title { font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 10px; text-wrap: balance; }
         .card-desc { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 15px; line-height: 1.5; flex: 1; }
         .details-btn {
             width: 100%; padding: 10px; background: linear-gradient(45deg, var(--primary), #6366f1); color: white;
@@ -427,6 +434,8 @@
         }
         .skill-box:hover { border-color: var(--primary); background: rgba(139, 92, 246, 0.1); transform: scale(1.05); }
         .skill-icon { font-size: 2rem; margin-bottom: 10px; }
+        .skill-brand-icon { width: 2rem; height: 2rem; object-fit: contain; vertical-align: middle; }
+        .skill-icon--invert { filter: invert(1); }
 
         #featured-activities { padding: 60px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.2); }
        /* --- Cập nhật CSS cho phần Hoạt động nổi bật --- */
@@ -582,7 +591,7 @@
         .modal-overlay.open { display: flex; opacity: 1; }
         .modal-box {
             background: #131316; border: 1px solid var(--border); 
-            width: 95%; max-width: 1000px; height: 85vh;
+            width: 95%; max-width: 1060px; height: 85vh;
             border-radius: 20px; position: relative; overflow: hidden;
             transform: scale(0.9); transition: 0.3s; 
             display: flex; flex-direction: row; box-shadow: 0 0 50px rgba(0,0,0,0.5);
@@ -590,7 +599,7 @@
         .modal-overlay.open .modal-box { transform: scale(1); }
         
         .modal-img-section { 
-            width: 55%; background: #000; display: flex; flex-direction: column; border-right: 1px solid var(--border);
+            width: 52%; background: #000; display: flex; flex-direction: column; border-right: 1px solid var(--border);
         }
         .modal-img-main-wrap { 
             flex: 1; 
@@ -633,7 +642,35 @@
         }
         .gallery-thumb:hover, .gallery-thumb.active { opacity: 1; border-color: var(--primary); transform: scale(1.05); }
 
-        .modal-content { padding: 30px; width: 45%; overflow-y: auto; }
+        .modal-content {
+            width: 48%;
+            min-width: 0;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            max-width: 100%;
+            margin: 0 24px 18px 0;
+            color: white;
+            font-size: clamp(1.6rem, 1.2rem + 0.8vw, 1.9rem);
+            font-weight: 800;
+            line-height: 1.16;
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+            overflow-wrap: normal;
+            word-break: normal;
+        }
+
+        .modal-section-title {
+            margin: 0 0 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
         
         .close-modal {
             position: absolute; top: 15px; right: 15px; width: 35px; height: 35px;
@@ -696,6 +733,11 @@
             .modal-box { flex-direction: column; height: 95vh; }
             .modal-img-section { width: 100%; height: 300px; flex-shrink: 0; }
             .modal-content { width: 100%; padding: 20px; }
+            .modal-title {
+                margin-right: 36px;
+                font-size: clamp(1.45rem, 6.5vw, 1.85rem);
+                line-height: 1.18;
+            }
             .projects-hidden.open { margin-top: 20px; }
             .grid-layout { grid-template-columns: 1fr; }
             .card-img-wrap { padding: 6px; }
@@ -719,7 +761,7 @@
     </div>
 
     <nav>
-        <div class="logo">HV.Long</div>
+        <a href="./index.html" class="logo" data-i18n-aria-label="reload_home">HV.Long</a>
         <div class="nav-links">
             <a href="#tab-section" onclick="switchTab('projects')">Dự án</a>
             <a href="#tab-section" onclick="switchTab('skills')">Kỹ năng</a>
@@ -742,23 +784,23 @@
 
     <section class="hero">
         <div class="hero-content fade-reveal">
-            <span class="tag-pill">Web Developer</span>
-            <h1><span class="gradient-text">Hoàng Văn Long</span></h1>
-            <p class="text-effect hero-typewriter" id="hero-intro">Xin chào, mình là Long - Mình hiện là sinh viên năm cuối theo học chuyên về Fullstack Developer với Java Spring Boot/React,NextJs và các giải pháp Computer Vision AI ứng dụng. Mình đam mê xây dựng hệ thống Microservices, tối ưu hóa hiệu năng và tích hợp trí tuệ nhân tạo vào sản phẩm thực tế.</p>
+            <span class="tag-pill" data-i18n="hero_badge">Software Engineer / AI Solutions Engineer</span>
+            <h1><span class="gradient-text" data-i18n="hero_name">Hoàng Văn Long</span></h1>
+            <p class="text-effect hero-typewriter" id="hero-intro" data-i18n="hero_intro">Xin chào, mình là Long — hiện đang làm việc trong lĩnh vực Kỹ thuật phần mềm và Giải pháp Trí tuệ nhân tạo (AI) cho doanh nghiệp. Mình tập trung xây dựng, tối ưu hiệu năng và tích hợp các giải pháp AI vào những sản phẩm, hệ thống thực tế, hướng đến việc giải quyết các bài toán nghiệp vụ và tạo ra giá trị thực cho doanh nghiệp.</p>
             <div class="btn-group">
-                <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Liên hệ ngay</a>
-                <a href="#featured-activities" class="btn btn-outline">Xem hoạt động</a>
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i><span data-i18n="hero_contact">Liên hệ ngay</span></a>
+                <a href="#featured-activities" class="btn btn-outline"><span data-i18n="hero_activities">Xem hoạt động</span></a>
             </div>
         </div>
         
         <div class="hero-visual fade-reveal">
-            <div class="avatar-container" id="avatarContainer" onclick="toggleAvatar()">
+            <div class="avatar-container" id="avatarContainer" role="button" tabindex="0" aria-pressed="false" data-i18n-aria-label="hero_avatar_toggle" onclick="toggleAvatar()">
                 <div class="avatar-card">
                     <div class="avatar-face avatar-front">
-                        <img src="./images/avt.jpg" class="hero-img" onerror="this.src='https://via.placeholder.com/350?text=Avatar'" alt="Avatar Front">
+                        <img src="./images/avt.jpg" class="hero-img" data-i18n-alt="hero_avatar_front_alt" onerror="this.src='https://via.placeholder.com/350?text=Avatar'" alt="Ảnh đại diện chính của Hoàng Văn Long">
                     </div>
                     <div class="avatar-face avatar-back">
-                        <img src="./images/avt1.jpg" class="hero-img" onerror="this.src='https://via.placeholder.com/350?text=Avatar+Alt'" alt="Avatar Back">
+                        <img src="./images/avt1.jpg" class="hero-img" data-i18n-alt="hero_avatar_back_alt" onerror="this.src='https://via.placeholder.com/350?text=Avatar+Alt'" alt="Ảnh đại diện thứ hai của Hoàng Văn Long">
                     </div>
                 </div>
             </div>
@@ -850,33 +892,42 @@
 
         <div id="skills" class="tab-panel">
             <div class="skill-category">
-                <h3>Backend Professional</h3>
+                <h3 data-i18n="skills_software">Công nghệ phần mềm</h3>
                 <div class="skills-grid">
-                    <div class="skill-box"><i class="fab fa-java skill-icon" style="color:#f89820"></i><div>Java Core</div></div>
-                    <div class="skill-box"><i class="fas fa-leaf skill-icon" style="color:#6db33f"></i><div>Spring Boot 3</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt=""><div>Java Core</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt=""><div>Spring Boot 3</div></div>
                     <div class="skill-box"><i class="fas fa-cubes skill-icon" style="color:#2496ed"></i><div>Microservices</div></div>
-                    <div class="skill-box"><i class="fab fa-docker skill-icon" style="color:#0db7ed"></i><div>Docker</div></div>
-                    <div class="skill-box"><i class="fas fa-server skill-icon" style="color:#d80027"></i><div>Redis</div></div>
-                    <div class="skill-box"><i class="fas fa-database skill-icon" style="color:#00758f"></i><div>MySQL/Postgres</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt=""><div>JavaScript</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt=""><div>ReactJS</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon skill-icon--invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt=""><div>Next.js</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt=""><div>NodeJS</div></div>
                 </div>
             </div>
             
             <div class="skill-category">
-                <h3>AI & Data Science</h3>
+                <h3 data-i18n="skills_ai_vision">AI & Xử lý ảnh</h3>
                 <div class="skills-grid">
-                    <div class="skill-box"><i class="fab fa-python skill-icon" style="color:#306998"></i><div>Python</div></div>
-                    <div class="skill-box"><i class="fas fa-eye skill-icon" style="color:#ff5722"></i><div>OpenCV</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""><div>Python</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" alt=""><div>OpenCV</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.simpleicons.org/ultralytics/7B3FF2" alt=""><div>YOLO</div></div>
+                    <div class="skill-box"><i class="fas fa-user-check skill-icon" style="color:#22d3ee"></i><div>FaceNet</div></div>
+                    <div class="skill-box"><i class="fas fa-file-lines skill-icon" style="color:#f59e0b"></i><div>OCR</div></div>
                     <div class="skill-box"><i class="fas fa-brain skill-icon" style="color:#00a67e"></i><div>AI Integration</div></div>
+                    <div class="skill-box"><i class="fas fa-route skill-icon" style="color:#4285f4"></i><div>OR-Tools</div></div>
                 </div>
             </div>
 
             <div class="skill-category">
-                <h3>Fullstack & Tools</h3>
+                <h3 data-i18n="skills_tools">Công cụ</h3>
                 <div class="skills-grid">
-                    <div class="skill-box"><i class="fab fa-js skill-icon" style="color:#f7df1e"></i><div>JavaScript</div></div>
-                    <div class="skill-box"><i class="fab fa-node-js skill-icon" style="color:#68a063"></i><div>NodeJS</div></div>
-                    <div class="skill-box"><i class="fab fa-react skill-icon" style="color:#61dafb"></i><div>NextJS</div></div>
-                    <div class="skill-box"><i class="fas fa-code-branch skill-icon" style="color:#f05032"></i><div>Git/CI-CD</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon skill-icon--invert" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg" alt=""><div>ChatGPT</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.simpleicons.org/claude/D97757" alt=""><div>Claude</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt=""><div>Gemini</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon skill-icon--invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt=""><div>GitHub</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt=""><div>VS Code</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.simpleicons.org/diagramsdotnet/F08705" alt=""><div>draw.io</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt=""><div>SQL Server</div></div>
+                    <div class="skill-box"><img class="skill-icon skill-brand-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt=""><div>MySQL</div></div>
                 </div>
             </div>
         </div>
@@ -1016,7 +1067,7 @@
     </section>
 
     <footer style="text-align:center; padding:30px; border-top:1px solid var(--border); color:#666; font-size:0.9rem;">
-        Hoàng Văn Long Backend Developer❤️
+        <span data-i18n="footer_text">Hoàng Văn Long ❤️</span>
     </footer>
 
     <div id="detailModal" class="modal-overlay">
@@ -1032,16 +1083,16 @@
                 <div class="modal-gallery" id="m-gallery"></div>
             </div>
             <div class="modal-content">
-                <h2 id="m-title" style="color:white; font-size:2rem; margin-bottom:15px; font-weight:800; line-height: 1.2;">Title</h2>
+                <h2 id="m-title" class="modal-title">Title</h2>
                 <div id="m-desc" style="color:var(--text-sub); line-height:1.6; margin-bottom:20px; font-size:1.05rem;"></div>
                 
-                <h4 id="header-tech" style="color:white; margin-bottom:10px;">Công nghệ</h4>
+                <h4 id="header-tech" class="modal-section-title">Công nghệ</h4>
                 <div id="m-tech" style="margin-bottom:20px;"></div>
                 
-                <h4 id="header-features" style="color:white; margin-bottom:10px;">Tính năng nổi bật</h4>
+                <h4 id="header-features" class="modal-section-title">Tính năng nổi bật</h4>
                 <ul class="feature-list" id="m-features" style="margin-bottom:20px;"></ul>
                 
-                <h4 id="header-result" style="color:white; margin-bottom:10px;">Kết quả</h4>
+                <h4 id="header-result" class="modal-section-title">Kết quả</h4>
                 <div id="m-result" style="color:var(--text-sub); line-height:1.6; font-size:0.95rem;"></div>
                 
                 <div id="m-extra" style="margin-top:30px;"></div>
@@ -1069,18 +1120,27 @@
             if (isFlipped) {
                 // Nếu đang lật (đang ở mặt sau), lật lại ngay lập tức
                 avatarContainer.classList.remove('flipped');
+                avatarContainer.setAttribute('aria-pressed', 'false');
                 if (avatarTimer) clearTimeout(avatarTimer); // Hủy timer nếu click thủ công
             } else {
                 // Nếu chưa lật (ở mặt trước), lật sang mặt sau
                 avatarContainer.classList.add('flipped');
+                avatarContainer.setAttribute('aria-pressed', 'true');
                 
                 // Đặt timer 8 giây để tự động lật lại
                 if (avatarTimer) clearTimeout(avatarTimer);
                 avatarTimer = setTimeout(() => {
                     avatarContainer.classList.remove('flipped');
+                    avatarContainer.setAttribute('aria-pressed', 'false');
                 }, 8000); // 8000ms = 8s
             }
         }
+
+        avatarContainer?.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            toggleAvatar();
+        });
 
         // Phóng ảnh dự án theo đúng vị trí con trỏ trên thiết bị có chuột.
         function initializeProjectImageZoom() {

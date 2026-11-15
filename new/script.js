@@ -166,57 +166,68 @@ const data = {
         tech: ['Java 17', 'Spring Boot', 'MySQL', 'Thymeleaf', 'Hibernate'],
         features: ['Đăng nhập/Đăng ký phân quyền.', 'Giỏ hàng, thanh toán COD.', 'Admin Dashboard thống kê.'],
         result: 'Triển khai thành công trên Heroku.',
-        link: 'https://github.com/HvLonggg/Snack-Sales-Web'
+        link: 'https://github.com/HvLonggg/Springboot-website'
     },
     'huyhoang': {
         category: 'project',
-        title: 'Hệ thống Du học Huy Hoàng',
+        title: 'Website Du học Đài Loan – Công ty Du học Huy Hoàng',
         images: ['./images/Home_DuhocTaiWan.jpg', './images/Page_DuhocTaiWan.jpg', './images/Page2_DuhocTaiWan.jpg', './images/Page3_DuhocTaiWan.jpg'],
-        desc: 'CRM quản lý hồ sơ du học: tìm kiếm, export báo cáo, quản lý trạng thái hồ sơ.',
-        tech: ['SQL Server', 'ReactJS', 'Spring Boot'],
-        features: ['Quản lý hồ sơ du học sinh.', 'Export PDF/Excel tự động.', 'Elasticsearch Search.'],
-        result: 'Giảm 30% thời gian xử lý hồ sơ.',
-        link: 'https://github.com/HvLonggg/HuyHoang-Edu-System'
+        desc: 'Dự án thực tế cho Công ty Du học Huy Hoàng: website tuyển sinh du học Đài Loan giúp tối ưu tuyển dụng ứng viên qua kênh online, cung cấp đầy đủ thông tin chương trình, trường học, học bổng và giúp công ty tiếp cận nhanh hơn tới ứng viên tiềm năng. Đi kèm hệ thống quản lý hồ sơ tập trung cho đội ngũ tư vấn.',
+        tech: ['ReactJS', 'Spring Boot', 'SQL Server', 'Elasticsearch'],
+        features: ['Trình bày rõ ràng thông tin chương trình, trường và học bổng du học Đài Loan.', 'Kênh liên hệ nhanh giúp ứng viên kết nối với tư vấn viên.', 'Quản lý hồ sơ du học sinh tập trung, theo dõi trạng thái từng hồ sơ.', 'Tìm kiếm nhanh bằng Elasticsearch, export báo cáo PDF/Excel.'],
+        result: 'Tăng khả năng tiếp cận ứng viên qua website và giảm 30% thời gian xử lý hồ sơ.',
+        link: 'https://github.com/HvLonggg/Website-HuyHoang-Academy'
     },
     'ai-vision': {
         category: 'project',
-        title: 'AI Vision OCR',
+        title: 'AI Vision OCR – Trích xuất văn bản từ thẻ',
         images: ['./images/Computer vision.jpg', './images/Computer vision1.jpg', './images/Computer vision2.jpg'],
-        desc: 'Hệ thống trích xuất thông tin thẻ sinh viên bằng Deep Learning & OpenCV.',
+        desc: 'Hệ thống trích xuất văn bản tự động từ thẻ (thẻ sinh viên, card) bằng Computer Vision: phát hiện vùng chữ trên thẻ, nhận dạng OCR tiếng Việt và trả về dữ liệu có cấu trúc, thay cho việc nhập tay thông tin.',
         tech: ['Python', 'OpenCV', 'Tesseract OCR', 'Flask'],
-        features: ['Nhận diện vùng văn bản.', 'OCR tiếng Việt chính xác.', 'API trích xuất JSON.'],
+        features: ['Phát hiện và cắt chính xác các vùng văn bản trên thẻ.', 'Tiền xử lý ảnh giúp OCR tiếng Việt rõ nét, ít sai.', 'API trả kết quả dạng JSON, dễ tích hợp vào hệ thống khác.'],
         result: 'Độ chính xác >90% với thẻ EAUT.',
-        link: 'https://github.com/HvLonggg/Student-Card-OCR'
+        link: null
     },
-    'quiz': {
+    'smartattendance': {
         category: 'project',
-        title: 'Android Quiz App',
-        images: ['./images/imgAndroid1.jpg', './images/imgAndroid2.jpg', './images/imgAndroid3.jpg', './images/imgAndroid4.jpg'],
-        desc: 'Dự án ứng dụng thi trắc nghiệm trên nền tảng Android, giúp người dùng ôn tập kiến thức qua các bộ câu hỏi đa dạng.',
-        tech: ['Java', 'Android Studio', 'SQLite'],
-        features: ['Giao diện thân thiện, dễ sử dụng.', 'Ngân hàng câu hỏi phong phú.', 'Tính năng chấm điểm và xem lại lịch sử.'],
-        result: 'Hoàn thiện ứng dụng chạy mượt mà trên các thiết bị Android.',
-        link: 'https://github.com/HvLonggg/QuizApp-master'
+        title: 'SmartAttendanceAI – Hệ thống định danh sinh viên thông minh',
+        images: ['./images/imgSmartAttendance1.png', './images/imgSmartAttendance7.png', './images/imgSmartAttendance2.png', './images/imgSmartAttendance3.png', './images/imgSmartAttendance4.png', './images/imgSmartAttendance5.png', './images/imgSmartAttendance6.png'],
+        desc: 'Đồ án tốt nghiệp: điểm danh sinh viên tự động bằng nhận diện khuôn mặt qua webcam, thay cho gọi tên hay quét thẻ, hạn chế điểm danh hộ và giúp quản lý chuyên cần minh bạch theo thời gian thực.',
+        tech: ['Python', 'YOLOv8', 'FaceNet', 'OpenCV', 'FastAPI', 'ReactJS', 'SQL Server'],
+        features: [
+            'YOLOv8 phát hiện khuôn mặt, FaceNet trích xuất embedding và so khớp bằng Cosine Similarity.',
+            'Thêm sinh viên mới chỉ cần đăng ký khuôn mặt, không phải huấn luyện lại mô hình.',
+            'Sinh viên kiểm tra Face ID ngay trên hệ thống; giảng viên theo dõi và chỉnh sửa điểm danh khi cần.',
+            'Phân quyền Admin – Giảng viên – Sinh viên, dashboard thống kê và lưu kết quả vào SQL Server.'
+        ],
+        result: 'Phát hiện khuôn mặt chính xác ~95%, mỗi lượt nhận diện chỉ 1–2.5 giây trên CPU phổ thông, không cần GPU rời.',
+        link: 'https://github.com/HvLonggg/SmartAttendanceAI'
     },
-    'apartment': {
+    'familymeal': {
         category: 'project',
-        title: 'Apartment Management Software',
-        images: ['./images/imgApartment1.png', './images/imgApartment2.png', './images/imgApartment3.png'],
-        desc: 'Phần mềm quản lý chung cư toàn diện, hỗ trợ ban quản lý theo dõi cư dân, căn hộ và các khoản phí dịch vụ.',
-        tech: ['Java Swing', 'JDBC', 'MySQL'],
-        features: ['Quản lý thông tin cư dân và căn hộ.', 'Tính toán và quản lý thu phí dịch vụ.', 'Thống kê báo cáo doanh thu.'],
-        result: 'Giải quyết tốt bài toán quản lý thủ công, tối ưu hóa quy trình vận hành.',
-        link: 'https://github.com/HvLonggg/Apartment-management-software'
+        title: 'Family Meal Recommendation (Bếp Việt)',
+        images: ['./images/imgFamilyMeal1.jpg', './images/imgFamilyMeal2.jpg', './images/imgFamilyMeal3.jpg'],
+        desc: 'Ứng dụng web full-stack gợi ý món ăn Việt và lên kế hoạch bữa cơm gia đình theo tuần, giúp giảm thời gian băn khoăn "hôm nay ăn gì" và tự động điều chỉnh nguyên liệu theo số người ăn.',
+        tech: ['React 19', 'TypeScript', 'FastAPI', 'PostgreSQL', 'RAG (BM25 + Gemini Embedding)', 'Docker'],
+        features: [
+            'Trợ lý AI Bếp Việt: hiểu câu hỏi tiếng Việt (có/không dấu) bằng mô hình phân loại 69 ý định, phản hồi chưa tới 1ms.',
+            'RAG lai BM25 + vector Gemini tra cứu kho công thức, trả lời kèm trích dẫn nguồn và ghi nhớ ngữ cảnh hội thoại.',
+            'Hướng dẫn nấu ăn từng bước bằng giọng nói AI, rảnh tay khi vào bếp.',
+            'Gợi ý mâm cơm, lên thực đơn tuần, chế độ dinh dưỡng và lịch ăn chay.',
+            'Đăng nhập Google và khôi phục mật khẩu bằng OTP.'
+        ],
+        result: 'Biến việc lên thực đơn gia đình từ cảm tính thành có kế hoạch: món ăn đa dạng, cân đối dinh dưỡng, nguyên liệu chuẩn bị đúng nhu cầu và luôn có trợ lý AI hỗ trợ khi vào bếp.',
+        link: 'https://github.com/HvLonggg/Family-Meal-Recommendation'
     },
-    'smartstudent': {
+    'eduquiz': {
         category: 'project',
-        title: 'Smart Student Scan',
-        images: ['./images/imgSmartStudent4.jpg', './images/imgSmartStudent1.jpg', './images/imgSmartStudent3.jpg', './images/imgSmartStudent4.jpg'],
-        desc: 'Hệ thống điểm danh thông minh sử dụng công nghệ nhận diện khuôn mặt, giúp tự động hóa quy trình điểm danh tại trường học.',
-        tech: ['ReactJS', 'TypeScript', 'Tailwind CSS', 'Face-API.js', 'NodeJS'],
-        features: ['Nhận diện khuôn mặt thời gian thực.', 'Tự động ghi nhận trạng thái điểm danh.', 'Báo cáo thống kê vắng/có mặt.'],
-        result: 'Giao diện hiện đại, tốc độ nhận diện nhanh, giảm thiểu gian lận trong thi cử/điểm danh.',
-        link: 'https://github.com/HvLonggg/smart-student-scan'
+        title: 'EduQuiz',
+        images: ['./images/imgEduQuiz1.jpg', './images/imgEduQuiz2.jpg', './images/imgEduQuiz3.jpg'],
+        desc: 'Nền tảng học tập trực tuyến tổ chức theo học phần, kết hợp flashcard và đề thi trắc nghiệm, hỗ trợ học bài trên lớp, ôn thi, ôn chứng chỉ và cho phép người dùng tự soạn tài liệu học cá nhân.',
+        tech: ['React', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Docker'],
+        features: ['Học theo học phần: nội dung tổ chức theo từng học phần, bám sát lộ trình môn học.', 'Nhiều chế độ học: Flashcard, Learn, Test, Match, lặp lại ngắt quãng.', 'Chế độ chơi game ôn luyện bài học, tăng hứng thú khi ôn tập.', 'Luyện nghe - viết (dictation) để rèn kỹ năng nghe và chính tả.', 'Đề thi trắc nghiệm có giới hạn thời gian, chấm điểm và lời giải.', 'Trang quản trị: quản lý người dùng, vai trò, kiểm duyệt và audit log.'],
+        result: 'Hỗ trợ ôn thi, ôn chứng chỉ hiệu quả hơn nhờ học qua flashcard, trò chơi ôn luyện và tự tạo tài liệu học riêng.',
+        link: 'https://github.com/HvLonggg/EduQuiz'
     },
     'thpt': {
         category: 'timeline',
@@ -230,22 +241,50 @@ const data = {
     },
     'eaut': {
         category: 'timeline',
-        title: 'Học tập rèn luyện tại Đại học Công nghệ Đông Á',
-        images: ['./images/imgCNDA.jpg', './images/imgCNDA1.jpg'],
+        title: 'Học tập & tốt nghiệp Đại học Công nghệ Đông Á (2022 – 08/2026)',
+        images: ['./images/imgCNDA.jpg', './images/imgEAUT8.jpg', './images/imgEAUT10.jpg', './images/imgEAUT11.jpg', './images/imgEAUT9.jpg', './images/imgCNDA1.jpg'],
         desc: 'Là sinh viên chuyên ngành Công nghệ Thông tin, luôn nghiêm túc trong học tập, rèn luyện ý thức kỷ luật tốt và chấp hành nội quy nhà trường. Bên cạnh đó, tôi là sinh viên năng động, tích cực tham gia tổ chức các hoạt động, sự kiện của trường và khoa, đồng thời năng nổ tham gia các cuộc thi nghiên cứu khoa học và đạt được thành tích tốt, qua đó nâng cao tinh thần trách nhiệm, kỹ năng làm việc nhóm và tư duy nghiên cứu.',
-        tech: ['GPA Tích lũy: 3.0/4.0.', 'Điểm rèn luyện: tốt/xuất sắc', 'Bí thư chi đoàn lớp hành chính/Đoàn trường ', 'Thành viên CLB Lập trình.', 'Thành viên CLB kỹ năng mềm', 'Thành viên CLB Hướng nghiệp hợp tác doanh nghiệp.'],
-        features: ['Đoàn viên có thành tích rèn luyện tốt năm học 2023-2024', 'Tham gia nghiên cứu khoa học và đạt giải(SV.Starup, VietFuture, Smart data challenge 2025)'],
-        result: 'Hoàn thiện nền tảng kiến thức chuyên ngành với kết quả học tập và điểm rèn luyện tốt, tích cực tham gia các hoạt động và cuộc thi đạt thành tích cao, sẵn sàng tốt nghiệp và định hướng phát triển theo chuyên ngành Backend Web.',
+        tech: ['GPA Tích lũy: 2.95/4.0.', 'Điểm rèn luyện: tốt/xuất sắc', 'Bí thư chi đoàn lớp hành chính/Đoàn trường ', 'Thành viên CLB Lập trình.', 'Thành viên CLB kỹ năng mềm', 'Thành viên CLB Hướng nghiệp hợp tác doanh nghiệp.'],
+        features: ['Bảo vệ đồ án tốt nghiệp "Hệ thống giám sát và định danh sinh viên thông minh ứng dụng YOLO" (06/2026).', 'Nhận chứng nhận tình nguyện viên hỗ trợ Đại hội đại biểu toàn quốc Hội LHTN Việt Nam lần thứ IX (12/2024).', 'Đoàn viên có thành tích rèn luyện tốt năm học 2023-2024.', 'Tham gia nghiên cứu khoa học và đạt giải (SV.Startup, VietFuture, Smart Data Challenge 2025).'],
+        result: 'Hoàn thiện nền tảng kiến thức chuyên ngành với kết quả học tập và điểm rèn luyện tốt, tích cực tham gia các hoạt động và cuộc thi đạt thành tích cao, tốt nghiệp ngành Công nghệ Thông tin tháng 08/2026 và tiếp tục phát triển theo hướng Software Engineering & AI.',
         link: null
     },
     'intern_huyhoang': {
-        category: 'timeline',
-        title: 'Thực tập sinh Web & Data - Huy Hoàng',
+        category: 'work',
+        title: 'Thực tập sinh & Kỹ sư lập trình - Du học Huy Hoàng',
         images: ['./images/Home_DuhocTaiWan.jpg', './images/Page_DuhocTaiWan.jpg', './images/Page2_DuhocTaiWan.jpg', './images/Page3_DuhocTaiWan.jpg'],
-        desc: 'Thực tập sinh tại Công ty Du học Huy Hoàng. Chịu trách nhiệm phát triển giao diện Website và quản lý hệ thống cơ sở dữ liệu học viên.',
+        desc: 'Bắt đầu với vai trò thực tập sinh và tiếp tục là kỹ sư lập trình tại Công ty Du học Huy Hoàng. Phụ trách phát triển website tuyển sinh du học Đài Loan và quản lý hệ thống cơ sở dữ liệu học viên.',
         tech: ['Tech Stack: ReactJS, HTML5, CSS3, JavaScript, TypeScript, NodeJS.', 'Database & Tools: SQL Server, Draw.io.'],
         features: ['Thiết kế giao diện Website với các yếu tố 3D Interactive.', 'Phân tích yêu cầu sản phẩm & Thiết kế cấu trúc CSDL.', 'Quản lý, bảo trì và bảo mật dữ liệu người dùng (Học viên).'],
         result: 'Áp dụng thành công kiến thức Fullstack vào dự án thực tế, tối ưu hóa quy trình quản lý dữ liệu.',
+        link: null
+    },
+    'orit': {
+        category: 'work',
+        title: 'Kỹ sư lập trình - Công ty Cổ phần Đầu tư Orit',
+        images: ['./images/imgOrit1.jpg'],
+        desc: 'Tham gia chuyển đổi số hoạt động sản xuất cho Nhà máy Nhựa Đại Việt Ninh Bình: số hóa việc ghi nhận dữ liệu sản xuất lên phần mềm, giúp ban quản lý theo dõi tập trung và nắm bắt tức thời tình trạng từng công đoạn, thay cho ghi chép thủ công rời rạc.',
+        tech: ['Tech Stack: JavaScript, Next.js, SQL Server, Google OR-Tools.', 'Vai trò: Kỹ sư lập trình – phát triển module & tài liệu dự án.'],
+        features: [
+            'Phát triển các module quản lý sản xuất: ghi nhận sản lượng, tiến độ và dữ liệu vận hành theo từng công đoạn.',
+            'Xây dựng module phân bổ kế hoạch sản xuất tự động, dùng thuật toán OR-Tools tối ưu việc phân công đơn hàng đến từng máy.',
+            'Phối hợp cùng FPT IS làm việc với khách hàng EVN trong dự án phần mềm nền nội bộ thu thập dữ liệu hiện trường.',
+            'Phụ trách viết tài liệu quy trình nghiệp vụ, kế hoạch kiểm thử (test plan), tài liệu triển khai và bàn giao cho dự án.'
+        ],
+        result: 'Góp phần đưa dữ liệu sản xuất từ giấy tờ lên hệ thống tập trung, rút ngắn thời gian lập kế hoạch và tăng hiệu suất sử dụng máy; đồng thời tích lũy kinh nghiệm làm việc trực tiếp với khách hàng doanh nghiệp lớn.',
+        link: null
+    },
+    'vinai': {
+        category: 'work',
+        title: 'AI in Action – Chương trình Đào tạo Nhân tài AI thực chiến Tập đoàn Vingroup',
+        images: ['./images/imgVinAI3.png', './images/imgVinAI1.jpg', './images/imgVinAI2.jpg'],
+        desc: 'Được tuyển chọn vào chương trình đào tạo Nhân tài AI thực chiến của Tập đoàn Vingroup, học tập tại VinUniversity. Chương trình gắn liền đào tạo với bài toán thật của doanh nghiệp, tập trung vào dữ liệu và AI cho xe tự hành của VinFast.',
+        tech: ['Vai trò: Học viên chương trình & Thực tập sinh dự án ADAS – VinFast.', 'Đơn vị đào tạo: VinUniversity – Tập đoàn Vingroup.', 'Lĩnh vực: Computer Vision, dữ liệu cho xe tự hành, hệ thống hỗ trợ lái nâng cao (ADAS).'],
+        features: [
+            'Nghiên cứu, xử lý và phân tích dữ liệu phục vụ bài toán xe tự hành của VinFast.',
+            'Thực tập tại dự án nghiên cứu và phát triển công nghệ hỗ trợ lái nâng cao (ADAS) và xe tự hành của VinFast.'
+        ],
+        result: 'Tiếp cận quy trình phát triển AI chuẩn doanh nghiệp, áp dụng trực tiếp vào bài toán công nghệ cốt lõi của ngành ô tô thông minh.',
         link: null
     },
     'doanhoi': {
@@ -289,6 +328,34 @@ const data = {
         link: null
     }
 };
+
+// ==========================================
+// 3B. MOBILE NAV MENU
+// ==========================================
+const navLinks = document.getElementById('navLinks');
+const navToggle = document.getElementById('navToggle');
+
+function toggleMobileNav() {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+}
+
+function closeMobileNav() {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+}
+
+document.addEventListener('click', (event) => {
+    if (!navLinks.classList.contains('open')) return;
+    if (navLinks.contains(event.target) || navToggle.contains(event.target)) return;
+    closeMobileNav();
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeMobileNav();
+});
 
 // ==========================================
 // 4. TAB SWITCHING
@@ -392,7 +459,11 @@ function openModal(key) {
     document.getElementById('m-desc').innerHTML = item.desc;
 
     // Điều chỉnh tiêu đề dựa trên loại
-    if (item.category === 'timeline') {
+    if (item.category === 'work') {
+        hTech.innerText = window.i18n?.t('work_tech') || 'Vai trò & Công nghệ';
+        hFeatures.innerText = window.i18n?.t('work_features') || 'Công việc chính';
+        hResult.innerText = window.i18n?.t('work_result') || 'Kết quả & Đóng góp';
+    } else if (item.category === 'timeline') {
         hTech.innerText = window.i18n?.t('timeline_tech') || 'Giới thiệu & Rèn luyện';
         hFeatures.innerText = window.i18n?.t('timeline_features') || 'Thành tích nổi bật';
         hResult.innerText = window.i18n?.t('timeline_result') || 'Hoạt động & Kết quả';
@@ -403,6 +474,7 @@ function openModal(key) {
     }
 
     // Xử lý hình ảnh
+    mainImg.onerror = function() { this.onerror = null; this.src = 'https://via.placeholder.com/700x500?text=No+Image'; };
     if (item.images && item.images.length > 0) {
         mainImg.src = item.images[0];
         galleryDiv.innerHTML = '';
@@ -416,7 +488,7 @@ function openModal(key) {
                 document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
                 thumb.classList.add('active');
             };
-            thumb.onerror = function() { this.src = 'https://via.placeholder.com/100?text=IMG'; };
+            thumb.onerror = function() { this.onerror = null; this.src = 'https://via.placeholder.com/100?text=IMG'; };
             galleryDiv.appendChild(thumb);
         });
     } else {
@@ -430,7 +502,7 @@ function openModal(key) {
     if (item.tech) {
         item.tech.forEach(t => {
             const tag = document.createElement('span');
-            if (item.category === 'timeline') {
+            if (item.category !== 'project') {
                 tag.style.display = 'block';
                 tag.style.marginBottom = '5px';
                 tag.style.fontSize = '0.95rem';
@@ -461,7 +533,7 @@ function openModal(key) {
     // Link Github
     const extra = document.getElementById('m-extra');
     extra.innerHTML = '';
-    if (item.category !== 'timeline' && item.link) {
+    if (item.category === 'project' && item.link) {
         extra.innerHTML = `<a href="${item.link}" target="_blank" class="btn btn-primary" style="width:100%; justify-content:center;"><i class="fab fa-github"></i> ${window.i18n?.t('view_github') || 'Xem Code Github'}</a>`;
     }
 

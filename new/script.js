@@ -206,7 +206,7 @@ const data = {
     'familymeal': {
         category: 'project',
         title: 'Family Meal Recommendation (Bếp Việt)',
-        images: ['./images/imgFamilyMeal1.jpg', './images/imgFamilyMeal2.jpg', './images/imgFamilyMeal3.jpg'],
+        images: ['./images/imgFamilyMeal1.jpg', './images/imgFamilyMeal2.jpg', './images/imgFamilyMeal3.jpg', './images/imgFamilyMeal4.jpg', './images/imgFamilyMeal5.jpg', './images/imgFamilyMeal6.jpg', './images/imgFamilyMeal7.jpg'],
         desc: 'Ứng dụng web full-stack gợi ý món ăn Việt và lên kế hoạch bữa cơm gia đình theo tuần, giúp giảm thời gian băn khoăn "hôm nay ăn gì" và tự động điều chỉnh nguyên liệu theo số người ăn.',
         tech: ['React 19', 'TypeScript', 'FastAPI', 'PostgreSQL', 'RAG (BM25 + Gemini Embedding)', 'Docker'],
         features: [
@@ -222,7 +222,7 @@ const data = {
     'eduquiz': {
         category: 'project',
         title: 'EduQuiz',
-        images: ['./images/imgEduQuiz1.jpg', './images/imgEduQuiz2.jpg', './images/imgEduQuiz3.jpg'],
+        images: ['./images/imgEduQuiz1.jpg', './images/imgEduQuiz2.jpg', './images/imgEduQuiz3.jpg', './images/imgEduQuiz4.jpg', './images/imgEduQuiz5.jpg'],
         desc: 'Nền tảng học tập trực tuyến tổ chức theo học phần, kết hợp flashcard và đề thi trắc nghiệm, hỗ trợ học bài trên lớp, ôn thi, ôn chứng chỉ và cho phép người dùng tự soạn tài liệu học cá nhân.',
         tech: ['React', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Docker'],
         features: ['Học theo học phần: nội dung tổ chức theo từng học phần, bám sát lộ trình môn học.', 'Nhiều chế độ học: Flashcard, Learn, Test, Match, lặp lại ngắt quãng.', 'Chế độ chơi game ôn luyện bài học, tăng hứng thú khi ôn tập.', 'Luyện nghe - viết (dictation) để rèn kỹ năng nghe và chính tả.', 'Đề thi trắc nghiệm có giới hạn thời gian, chấm điểm và lời giải.', 'Trang quản trị: quản lý người dùng, vai trò, kiểm duyệt và audit log.'],

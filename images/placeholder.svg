@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Ảnh đang được cập nhật">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1530"/>
+      <stop offset="1" stop-color="#0f1a24"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#fg)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(340 165)">
+    <rect x="0" y="0" width="120" height="96" rx="12"/>
+    <circle cx="36" cy="32" r="11"/>
+    <path d="M8 84 L48 50 L74 72 L92 58 L114 78"/>
+  </g>
+  <text x="400" y="330" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#c4b5fd">Ảnh đang được cập nhật</text>
+</svg>

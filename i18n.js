@@ -25,6 +25,9 @@
             timeline_tech: 'Giới thiệu & Rèn luyện',
             timeline_features: 'Thành tích nổi bật',
             timeline_result: 'Hoạt động & Kết quả',
+            work_tech: 'Vai trò & Công nghệ',
+            work_features: 'Công việc chính',
+            work_result: 'Kết quả & Đóng góp',
             project_tech: 'Công nghệ',
             project_features: 'Tính năng nổi bật',
             project_result: 'Kết quả',
@@ -62,6 +65,9 @@
             timeline_tech: 'Overview & Development',
             timeline_features: 'Key Achievements',
             timeline_result: 'Activities & Outcomes',
+            work_tech: 'Role & Tech Stack',
+            work_features: 'Key Responsibilities',
+            work_result: 'Impact & Contribution',
             project_tech: 'Technologies',
             project_features: 'Key Features',
             project_result: 'Results',
@@ -93,20 +99,18 @@
         'Xem hoạt động': 'View Activities',
         'Hệ thống bán đồ ăn vặt: giỏ hàng, thanh toán, admin quản lý. Áp dụng SOLID, Design Patterns.': 'A snack e-commerce system with cart, checkout, and admin management, built using SOLID principles and design patterns.',
         'Hệ thống Du học Huy Hoàng': 'Huy Hoàng Overseas Study System',
-        'Quản lý hồ sơ du học tập trung, export báo cáo, tìm kiếm Elasticsearch.': 'Centralized study-abroad application management with report export and Elasticsearch-powered search.',
-        'Hệ thống trích xuất thông tin thẻ sinh viên bằng Deep Learning & OpenCV.': 'A student ID information extraction system powered by Deep Learning and OpenCV.',
-        'Ứng dụng thi trắc nghiệm trên Android với ngân hàng câu hỏi đa dạng và tính năng chấm điểm.': 'An Android quiz app featuring a diverse question bank and automatic scoring.',
-        'Phần mềm quản lý chung cư: cư dân, căn hộ, phí dịch vụ. Xây dựng bằng Java Swing.': 'Apartment management software for residents, units, and service fees, built with Java Swing.',
-        'Hệ thống điểm danh thông minh nhận diện khuôn mặt với React, TypeScript và Face-API.': 'A smart facial-recognition attendance system built with React, TypeScript, and Face-API.',
         'Xem chi tiết': 'View Details',
         'Xem thêm dự án': 'View more projects',
         'Học chương trình thpt tại THPT Kim Xuyên': 'High School Education at Kim Xuyên High School',
         'Kết quả học tập tốt, rèn luyện kỹ năng sống, đạo đức vững vàng, Tích cực tham gia các hoạt động ngoại khóa.': 'Achieved strong academic results, developed life skills and good character, and actively joined extracurricular activities.',
         'Xem thêm >>': 'View more >>',
-        '2022 - Nay': '2022 - Present',
-        'Học tập tại Đại học Công nghệ Đông Á': 'Studying at East Asia University of Technology',
-        'GPA 3.0/4.0, đạt thành tích cao ở các cuộc thi nghiên cứu khoa học, Đoàn viên BCH đoàn trường tích cực tham gia các sự kiện của khoa/trường tổ chức.': 'GPA 3.0/4.0, strong achievements in scientific research competitions, and active participation in faculty and university events as a Youth Union executive member.',
-        'Vị trí: Web Developer & Data Intern. Tham gia phát triển hệ thống và quản lý dữ liệu.': 'Role: Web Developer & Data Intern, contributing to system development and data management.',
+        '2022 - 08/2026': '2022 - 08/2026',
+        'Tốt nghiệp Đại học Công nghệ Đông Á': 'Graduated from East Asia University of Technology',
+        '04/2026 - Nay': '04/2026 - Present',
+        '10/2026 - Nay': '10/2026 - Present',
+        'AI in Action – Nhân tài AI thực chiến Vingroup': 'AI in Action – Vingroup AI Talent Program',
+        'Học tại VinUniversity, nghiên cứu dữ liệu cho bài toán xe tự hành và thực tập dự án ADAS của VinFast.': 'Studying at VinUniversity, researching data for autonomous driving and interning on the VinFast ADAS project.',
+        'GPA 2.95/4.0, đạt thành tích cao ở các cuộc thi nghiên cứu khoa học, Đoàn viên BCH đoàn trường tích cực tham gia các sự kiện của khoa/trường tổ chức.': 'GPA 2.95/4.0, strong achievements in scientific research competitions, and active participation in faculty and university events as a Youth Union executive member.',
         'Đại hội Đoàn Toàn quốc': 'National Youth Union Congress',
         'Vinh dự tham gia là đại biểu sinh viên tham dự đại hội. trao đổi và học hỏi kinh nghiệm giữa các đoàn viên đại biểu ưu tú.': 'Honored to attend as a student delegate, exchanging knowledge and experience with outstanding Youth Union representatives.',
         'Tham gia học tập trải nghiệm phòng cháy chữa cháy': 'Fire Prevention and Rescue Training',
@@ -115,7 +119,17 @@
         'Sinh viên tình nguyện tham gia và hỗ trợ Hội chợ Xuân Chùa Định Quán 2025': 'Student Volunteer at the 2025 Định Quán Pagoda Spring Fair',
         'Tham gia các hoạt động tại hội chợ, hỗ trợ công tác chuẩn bị đồ tại các gian hàng.': 'Supported fair activities and helped prepare materials for event booths.',
         'Tham gia cuộc thi nghiên cứu khoa học "VietFuture"': 'Participated in the “VietFuture” Scientific Research Competition',
-        'ham gia nghiên cứu, xây dựng ý tưởng và phát triển sản phẩm theo định hướng đổi mới sáng tạo, ứng dụng công nghệ vào giải quyết các vấn đề thực tiễn,': 'Conducted research, developed ideas, and built an innovation-driven product that applies technology to real-world challenges.',
+        'Đồ án tốt nghiệp: định danh sinh viên thông minh, điểm danh bằng nhận diện khuôn mặt. YOLOv8, FaceNet, ReactJS.': 'Graduation thesis: smart student identification with face-recognition attendance. YOLOv8, FaceNet, ReactJS.',
+        'Web gợi ý món Việt & lên thực đơn gia đình, tích hợp trợ lý AI (RAG) hỗ trợ nấu ăn. React, FastAPI, PostgreSQL.': 'Vietnamese dish recommendations & family meal planning with a RAG-powered AI cooking assistant. React, FastAPI, PostgreSQL.',
+        'Nền tảng học theo học phần với flashcard, game ôn luyện & thi trắc nghiệm. React, NestJS, PostgreSQL.': 'A module-based learning platform with flashcards, review games & quizzes. React, NestJS, PostgreSQL.',
+        'Website tuyển sinh du học Đài Loan cho Công ty Huy Hoàng: tối ưu tuyển dụng online, tiếp cận ứng viên và quản lý hồ sơ tập trung.': 'A Taiwan study-abroad recruitment website for Huy Hoàng: online recruitment, candidate outreach, and centralized application management.',
+        'Trích xuất văn bản tự động từ thẻ bằng OpenCV & OCR, trả dữ liệu có cấu trúc thay cho nhập tay.': 'Automated card text extraction with OpenCV & OCR, returning structured data instead of manual entry.',
+        'Vị trí: Thực tập sinh & Kỹ sư lập trình. Phát triển website tuyển sinh du học và quản lý dữ liệu học viên.': 'Role: Intern & Software Engineer. Developed the study-abroad recruitment website and managed student data.',
+        'Công ty Cổ phần Đầu tư Orit': 'Orit Investment Joint Stock Company',
+        'Vị trí: Kỹ sư lập trình. Chuyển đổi số quản lý sản xuất cho Nhà máy Nhựa Đại Việt Ninh Bình, tối ưu lập kế hoạch sản xuất bằng OR-Tools.': 'Role: Software Engineer. Digitizing production management for Đại Việt Ninh Bình Plastics Factory and optimizing production planning with OR-Tools.',
+        'Chương trình Nhân tài AI thực chiến Vingroup – AI in Action': 'Vingroup AI Talent Program – AI in Action',
+        'Học tập tại VinUniversity, nghiên cứu dữ liệu xe tự hành và thực tập dự án ADAS của VinFast.': 'Studying at VinUniversity, researching autonomous driving data, and interning on the VinFast ADAS project.',
+        'Tham gia nghiên cứu, xây dựng ý tưởng và phát triển sản phẩm theo định hướng đổi mới sáng tạo, ứng dụng công nghệ vào giải quyết các vấn đề thực tiễn.': 'Conducted research, developed ideas, and built an innovation-driven product that applies technology to real-world challenges.',
         'Liên Hệ & Kết Nối': 'Contact & Connect',
         'Sẵn sàng thảo luận dự án, hợp tác. Liên hệ để trò chuyện!': 'Open to discussing projects and collaboration opportunities. Let’s connect!',
         'Gọi ngay': 'Call Now',
@@ -138,7 +152,8 @@
         'Email...': 'Email...',
         'Nội dung...': 'Your message...',
         'Phóng to ảnh dự án': 'Enlarge project image',
-        'Ảnh dự án phóng to': 'Enlarged project image'
+        'Ảnh dự án phóng to': 'Enlarged project image',
+        'Mở menu điều hướng': 'Open navigation menu'
     };
 
     const dataEn = {
@@ -149,40 +164,68 @@
             features: ['Role-based login and registration.', 'Shopping cart and cash-on-delivery checkout.', 'Statistical admin dashboard.'],
             result: 'Successfully deployed to Heroku.'
         },
+        smartattendance: {
+            title: 'SmartAttendanceAI – Smart Student Identification System',
+            desc: 'Graduation thesis: automated student attendance through webcam-based face recognition, replacing roll calls and card scans, preventing proxy attendance, and enabling transparent, real-time attendance management.',
+            tech: ['Python', 'YOLOv8', 'FaceNet', 'OpenCV', 'FastAPI', 'ReactJS', 'SQL Server'],
+            features: ['YOLOv8 detects faces, while FaceNet extracts embeddings and matches them using Cosine Similarity.', 'New students only need to register their face — no model retraining required.', 'Students can test their Face ID directly in the system; lecturers monitor and adjust attendance when needed.', 'Role-based access for Admin, Lecturer, and Student, with statistics dashboards and results stored in SQL Server.'],
+            result: 'About 95% face detection accuracy, with each recognition taking only 1–2.5 seconds on a standard CPU without a dedicated GPU.'
+        },
+        familymeal: {
+            title: 'Family Meal Recommendation (Bếp Việt)',
+            desc: 'A full-stack web app that recommends Vietnamese dishes and plans weekly family meals, taking the guesswork out of “what should we eat today?” and automatically scaling ingredients to the number of diners.',
+            tech: ['React 19', 'TypeScript', 'FastAPI', 'PostgreSQL', 'RAG (BM25 + Gemini Embedding)', 'Docker'],
+            features: ['Bếp Việt AI Assistant: understands Vietnamese questions (with or without diacritics) using a 69-intent classifier, responding in under 1 ms.', 'Hybrid RAG (BM25 + Gemini vectors) searches the recipe library, answers with cited sources, and remembers conversation context.', 'Hands-free, step-by-step cooking guidance with AI voice.', 'Family meal suggestions, weekly menus, nutrition mode, and a vegetarian calendar.', 'Google sign-in and OTP password recovery.'],
+            result: 'Turns family meal planning from guesswork into a plan: diverse dishes, balanced nutrition, ingredients prepared for actual needs, and an AI assistant always ready in the kitchen.'
+        },
+        eduquiz: {
+            title: 'EduQuiz',
+            desc: 'An online learning platform organized by course modules, combining flashcards and multiple-choice exams to support class learning, exam and certification prep, and personal study material creation.',
+            tech: ['React', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Docker'],
+            features: ['Module-based learning: content organized by course module, following the subject curriculum.', 'Multiple study modes: Flashcard, Learn, Test, Match, and spaced repetition.', 'Game-based review mode that makes studying more engaging.', 'Listening and dictation practice to build listening and spelling skills.', 'Timed multiple-choice exams with scoring and explanations.', 'Admin dashboard for user, role, moderation, and audit log management.'],
+            result: 'More effective exam and certification prep through flashcards, review games, and self-created study materials.'
+        },
         huyhoang: {
-            title: 'Huy Hoàng Overseas Study System',
-            desc: 'A CRM for managing study-abroad applications, report exports, search, and application status tracking.',
-            tech: ['SQL Server', 'ReactJS', 'Spring Boot'],
-            features: ['Manage student applications.', 'Automatically export PDF and Excel reports.', 'Elasticsearch-powered search.'],
-            result: 'Reduced application processing time by 30%.'
+            title: 'Taiwan Study-Abroad Website – Huy Hoàng Overseas Study',
+            desc: 'A real-world project for Huy Hoàng Overseas Study: a Taiwan study-abroad recruitment website that optimizes online candidate recruitment, presents complete information on programs, schools, and scholarships, and helps the company reach prospective candidates faster. It also includes a centralized application management system for the counseling team.',
+            tech: ['ReactJS', 'Spring Boot', 'SQL Server', 'Elasticsearch'],
+            features: ['Clear presentation of Taiwan study programs, schools, and scholarships.', 'Quick contact channels connecting candidates with counselors.', 'Centralized application management with per-application status tracking.', 'Fast Elasticsearch search and PDF/Excel report export.'],
+            result: 'Expanded candidate reach through the website and reduced application processing time by 30%.'
         },
         'ai-vision': {
-            title: 'AI Vision OCR',
-            desc: 'A student ID information extraction system powered by Deep Learning and OpenCV.',
+            title: 'AI Vision OCR – Card Text Extraction',
+            desc: 'An automated text extraction system for cards (student IDs, business cards) built with Computer Vision: it detects text regions, performs Vietnamese OCR, and returns structured data instead of relying on manual entry.',
             tech: ['Python', 'OpenCV', 'Tesseract OCR', 'Flask'],
-            features: ['Text-region detection.', 'Accurate Vietnamese OCR.', 'JSON extraction API.'],
-            result: 'Achieved over 90% accuracy on EAUT student cards.'
+            features: ['Accurately detects and crops text regions on cards.', 'Image preprocessing for clearer, more accurate Vietnamese OCR.', 'API returns JSON results that are easy to integrate into other systems.'],
+            result: 'Over 90% accuracy on EAUT student cards.'
         },
-        quiz: {
-            title: 'Android Quiz App',
-            desc: 'An Android quiz application that helps users review knowledge through diverse question sets.',
-            tech: ['Java', 'Android Studio', 'SQLite'],
-            features: ['Friendly and easy-to-use interface.', 'Rich question bank.', 'Scoring and attempt-history review.'],
-            result: 'Delivered a smooth experience across Android devices.'
+        eaut: {
+            title: 'Study & Graduation at East Asia University of Technology (2022 – 08/2026)',
+            desc: 'As an Information Technology student, I maintained a serious approach to study, strong discipline, and compliance with university regulations. I actively organized faculty and university events and took part in scientific research competitions, strengthening my sense of responsibility, teamwork, and research mindset.',
+            tech: ['Cumulative GPA: 2.95/4.0.', 'Conduct rating: Good/Excellent.', 'Administrative class secretary and University Youth Union member.', 'Programming Club member.', 'Soft Skills Club member.', 'Career Guidance and Business Partnership Club member.'],
+            features: ['Defended the graduation thesis “Smart Student Monitoring and Identification System Using YOLO” (06/2026).', 'Received a volunteer certificate for supporting the 9th National Congress of the Vietnam Youth Federation (12/2024).', 'Recognized for strong Youth Union performance in the 2023–2024 academic year.', 'Award-winning participation in research competitions including SV.Startup, VietFuture, and Smart Data Challenge 2025.'],
+            result: 'Built solid professional knowledge with strong academic and conduct results, earned awards through activities and competitions, graduated in Information Technology in 08/2026, and continue growing toward Software Engineering & AI.'
         },
-        apartment: {
-            title: 'Apartment Management Software',
-            desc: 'Comprehensive apartment management software for tracking residents, units, and service fees.',
-            tech: ['Java Swing', 'JDBC', 'MySQL'],
-            features: ['Manage resident and apartment information.', 'Calculate and collect service fees.', 'Revenue statistics and reports.'],
-            result: 'Replaced manual management and streamlined operational workflows.'
+        intern_huyhoang: {
+            title: 'Intern & Software Engineer – Huy Hoàng Overseas Study',
+            desc: 'Started as an intern and continued as a software engineer at Huy Hoàng Overseas Study Company, responsible for developing the Taiwan study-abroad recruitment website and managing the student database system.',
+            tech: ['Tech Stack: ReactJS, HTML5, CSS3, JavaScript, TypeScript, NodeJS.', 'Database & Tools: SQL Server, Draw.io.'],
+            features: ['Designed website interfaces with interactive 3D elements.', 'Analyzed product requirements and designed database structures.', 'Managed, maintained, and secured student data.'],
+            result: 'Successfully applied full-stack knowledge to a real project and optimized data-management workflows.'
         },
-        smartstudent: {
-            title: 'Smart Student Scan',
-            desc: 'A facial-recognition attendance system that automates attendance tracking in educational environments.',
-            tech: ['ReactJS', 'TypeScript', 'Tailwind CSS', 'Face-API.js', 'NodeJS'],
-            features: ['Real-time face recognition.', 'Automatic attendance status recording.', 'Absence and attendance reports.'],
-            result: 'Delivered a modern interface and fast recognition while reducing attendance and exam fraud.'
+        orit: {
+            title: 'Software Engineer – Orit Investment Joint Stock Company',
+            desc: 'Contributing to the digital transformation of production at Đại Việt Ninh Bình Plastics Factory: digitizing production data capture so management can monitor operations centrally and see the real-time status of every production stage, replacing fragmented manual records.',
+            tech: ['Tech Stack: JavaScript, Next.js, SQL Server, Google OR-Tools.', 'Role: Software Engineer – module development & project documentation.'],
+            features: ['Developed production management modules that capture output, progress, and operational data for each production stage.', 'Built an automated production planning module that uses OR-Tools to optimize order allocation to individual machines.', 'Worked with FPT IS and the client EVN on an internal platform software project for field data collection.', 'Wrote business process documentation, test plans, and deployment and handover documents for the project.'],
+            result: 'Helped move production data from paper to a centralized system, shortening planning time and improving machine utilization, while gaining experience working directly with large enterprise clients.'
+        },
+        vinai: {
+            title: 'AI in Action – Vingroup AI Talent Training Program',
+            desc: 'Selected for Vingroup’s hands-on AI Talent Training Program, studying at VinUniversity. The program ties training to real business problems, focusing on data and AI for VinFast autonomous vehicles.',
+            tech: ['Role: Program trainee & ADAS project intern – VinFast.', 'Training institution: VinUniversity – Vingroup.', 'Focus areas: Computer Vision, autonomous driving data, and Advanced Driver Assistance Systems (ADAS).'],
+            features: ['Researching, processing, and analyzing data for VinFast autonomous driving problems.', 'Interning on VinFast’s research and development project for Advanced Driver Assistance Systems (ADAS) and autonomous vehicles.'],
+            result: 'Gaining hands-on exposure to enterprise-grade AI development processes, applied directly to core technology challenges in the smart automotive industry.'
         },
         thpt: {
             title: 'Development Journey at Kim Xuyên High School',
@@ -190,20 +233,6 @@
             tech: ['Academic performance: Good to Excellent.', 'Good conduct throughout all three years.'],
             features: ['Actively participated in arts, sports, extracurricular, and community activities.'],
             result: 'Built a strong foundation in discipline and soft skills.'
-        },
-        eaut: {
-            title: 'Study and Development at East Asia University of Technology',
-            desc: 'As an Information Technology student, I have maintained a serious approach to study, strong discipline, and compliance with university regulations. I actively organize faculty and university events and participate in scientific research competitions, strengthening my responsibility, teamwork, and research mindset.',
-            tech: ['Cumulative GPA: 3.0/4.0.', 'Conduct rating: Good/Excellent.', 'Administrative class secretary and University Youth Union member.', 'Programming Club member.', 'Soft Skills Club member.', 'Career Guidance and Business Partnership Club member.'],
-            features: ['Recognized for strong Youth Union performance in the 2023–2024 academic year.', 'Award-winning participation in research competitions including SV.Startup, VietFuture, and Smart Data Challenge 2025.'],
-            result: 'Built solid professional knowledge, maintained strong academic and conduct results, and gained achievements through activities and competitions while preparing for a Backend Web career.'
-        },
-        intern_huyhoang: {
-            title: 'Web & Data Intern — Huy Hoàng',
-            desc: 'Interned at Huy Hoàng Overseas Study Company, developing website interfaces and managing the student database system.',
-            tech: ['Tech Stack: ReactJS, HTML5, CSS3, JavaScript, TypeScript, NodeJS.', 'Database & Tools: SQL Server, Draw.io.'],
-            features: ['Designed website interfaces with interactive 3D elements.', 'Analyzed product requirements and designed database structures.', 'Managed, maintained, and secured student data.'],
-            result: 'Successfully applied fullstack knowledge to a real project and optimized data-management workflows.'
         },
         doanhoi: {
             title: 'National Youth Union Congress',

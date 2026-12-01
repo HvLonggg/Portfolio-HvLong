@@ -338,6 +338,8 @@ const data = {
     }
 };
 
+window.portfolioData = data;
+
 // ==========================================
 // 3B. MOBILE NAV MENU
 // ==========================================
@@ -1044,16 +1046,13 @@ const statObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.stat-num').forEach(el => statObserver.observe(el));
 
 // Thanh tiến trình cuộn, nav thu gọn, nút lên đầu trang, highlight menu.
-const scrollProgress = document.getElementById('scrollProgress');
 const mainNav = document.getElementById('mainNav');
 const backToTop = document.getElementById('backToTop');
 const navSectionLinks = document.querySelectorAll('.nav-links a[data-section]');
 let scrollTicking = false;
 
 function onScroll() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
     const y = window.scrollY;
-    scrollProgress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     mainNav.classList.toggle('scrolled', y > 30);
     backToTop.classList.toggle('show', y > 700);
 
@@ -1081,18 +1080,6 @@ backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: re
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 if (finePointer && !reduceMotion) {
-    // Ánh sáng nền đi theo con trỏ.
-    const glow = document.getElementById('cursorGlow');
-    let glowX = -500, glowY = -500, glowRaf = null;
-    window.addEventListener('pointermove', (e) => {
-        glowX = e.clientX;
-        glowY = e.clientY;
-        if (!glowRaf) glowRaf = requestAnimationFrame(() => {
-            glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
-            glowRaf = null;
-        });
-    }, { passive: true });
-
     // Thẻ nghiêng 3D + spotlight theo vị trí chuột.
     document.querySelectorAll('.tilt').forEach((el) => {
         el.addEventListener('pointermove', (e) => {
@@ -1101,7 +1088,7 @@ if (finePointer && !reduceMotion) {
             const py = (e.clientY - r.top) / r.height;
             el.style.setProperty('--mx', `${px * 100}%`);
             el.style.setProperty('--my', `${py * 100}%`);
-            el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 6}deg) rotateY(${(px - 0.5) * 8}deg) translateY(-8px)`;
+            el.style.transform = `perspective(1200px) rotateX(${(0.5 - py) * 2}deg) rotateY(${(px - 0.5) * 2.5}deg) translateY(-4px)`;
         });
         el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
@@ -1114,16 +1101,6 @@ if (finePointer && !reduceMotion) {
         });
     });
 
-    // Nút "nam châm" hút nhẹ theo con trỏ.
-    document.querySelectorAll('.magnetic').forEach((btn) => {
-        btn.addEventListener('pointermove', (e) => {
-            const r = btn.getBoundingClientRect();
-            const x = e.clientX - r.left - r.width / 2;
-            const y = e.clientY - r.top - r.height / 2;
-            btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
-        });
-        btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-    });
 }
 
 const yearEl = document.getElementById('year');

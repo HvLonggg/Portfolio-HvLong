@@ -29,8 +29,6 @@
         </script>
     </head>
     <body>
-        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-        <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
         <div class="bg-aurora" aria-hidden="true">
             <span class="aurora aurora-1"></span>
             <span class="aurora aurora-2"></span>
@@ -77,8 +75,8 @@
                 <h1><span class="gradient-text" data-i18n="hero_name">Hoàng Văn Long</span></h1>
                 <p class="hero-typewriter" id="hero-intro" data-i18n="hero_intro">Xin chào, mình là Long — hiện đang làm việc trong lĩnh vực Kỹ thuật phần mềm và Giải pháp Trí tuệ nhân tạo (AI) cho doanh nghiệp. Mình tập trung xây dựng, tối ưu hiệu năng và tích hợp các giải pháp AI vào những sản phẩm, hệ thống thực tế, hướng đến việc giải quyết các bài toán nghiệp vụ và tạo ra giá trị thực cho doanh nghiệp.</p>
                 <div class="btn-group">
-                    <a href="#contact" class="btn btn-primary magnetic"><i class="fas fa-paper-plane" aria-hidden="true"></i><span data-i18n="hero_contact">Liên hệ ngay</span></a>
-                    <a href="#featured-activities" class="btn btn-outline magnetic"><span data-i18n="hero_activities">Xem hoạt động</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i><span data-i18n="hero_contact">Liên hệ ngay</span></a>
+                    <a href="#featured-activities" class="btn btn-outline"><span data-i18n="hero_activities">Xem hoạt động</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="hero-socials" aria-label="Social">
                     <a href="https://github.com/HvLonggg" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -87,7 +85,7 @@
                     <a href="mailto:hvlongg@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
                 <dl class="hero-stats">
-                    <div class="stat"><dt><span class="stat-num" data-count="6">0</span>+</dt><dd data-i18n="stat_projects">Dự án thực tế</dd></div>
+                    <div class="stat"><dt><span class="stat-num" data-count="6">0</span>+</dt><dd data-i18n="stat_projects">Dự án ứng dụng</dd></div>
                     <div class="stat"><dt><span class="stat-num" data-count="3">0</span></dt><dd data-i18n="stat_orgs">Tổ chức đồng hành</dd></div>
                     <div class="stat"><dt><span class="stat-num" data-count="20">0</span>+</dt><dd data-i18n="stat_tech">Công nghệ & công cụ</dd></div>
                 </dl>
@@ -124,13 +122,6 @@
                 <span data-i18n="scroll_hint">Cuộn để khám phá</span>
             </a>
         </section>
-
-        <div class="tech-marquee" aria-hidden="true">
-            <div class="marquee-track">
-                <span>Java</span><span>Spring Boot</span><span>ReactJS</span><span>Next.js</span><span>NodeJS</span><span>Python</span><span>YOLOv8</span><span>FaceNet</span><span>OpenCV</span><span>FastAPI</span><span>NestJS</span><span>PostgreSQL</span><span>SQL Server</span><span>Docker</span><span>OR-Tools</span><span>RAG</span>
-                <span>Java</span><span>Spring Boot</span><span>ReactJS</span><span>Next.js</span><span>NodeJS</span><span>Python</span><span>YOLOv8</span><span>FaceNet</span><span>OpenCV</span><span>FastAPI</span><span>NestJS</span><span>PostgreSQL</span><span>SQL Server</span><span>Docker</span><span>OR-Tools</span><span>RAG</span>
-            </div>
-        </div>
 
         <section id="services" class="section-container">
             <div class="section-head fade-reveal">
@@ -177,10 +168,10 @@
                         <div class="card-img-wrap">
                             <img src="./images/imgSmartAttendance1.png" alt="SmartAttendanceAI" loading="lazy"
                                 onerror="this.onerror=null;this.src='./images/placeholder.svg'">
-                            <span class="card-badge"><i class="fas fa-graduation-cap"></i> AI</span>
+                            <span class="card-badge"><i class="fas fa-graduation-cap"></i> <span data-i18n="badge_thesis">Đồ án tốt nghiệp</span></span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">SmartAttendanceAI</h3>
+                            <h3 class="card-title">SmartAttendanceAI – Định danh sinh viên thông minh</h3>
                             <p class="card-desc">Đồ án tốt nghiệp:
                                 định danh sinh viên thông minh, điểm danh bằng
                                 nhận diện khuôn mặt. YOLOv8, FaceNet, ReactJS.</p>
@@ -193,10 +184,10 @@
                         <div class="card-img-wrap">
                             <img src="./images/imgFamilyMeal1.jpg" alt="Family Meal Recommendation" loading="lazy"
                                 onerror="this.onerror=null;this.src='./images/placeholder.svg'">
-                            <span class="card-badge"><i class="fas fa-robot"></i> RAG</span>
+                            <span class="card-badge"><i class="fas fa-robot"></i> AI · RAG</span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">Family Meal Recommendation</h3>
+                            <h3 class="card-title">Bếp Việt – Family Meal Recommendation</h3>
                             <p class="card-desc">Web gợi ý món Việt
                                 & lên thực đơn gia đình, tích hợp trợ lý AI
                                 (RAG) hỗ trợ nấu ăn. React, FastAPI,
@@ -213,7 +204,7 @@
                             <span class="card-badge"><i class="fas fa-book-open"></i> EdTech</span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">EduQuiz</h3>
+                            <h3 class="card-title">EduQuiz – Nền tảng học & ôn thi theo học phần</h3>
                             <p class="card-desc">Nền tảng học theo
                                 học phần với flashcard, game ôn luyện & thi
                                 trắc nghiệm. React, NestJS, PostgreSQL.</p>
@@ -229,10 +220,10 @@
                         <div class="card-img-wrap">
                             <img src="./images/image copy.png" alt="Snack Sales Fullstack" loading="lazy"
                                 onerror="this.onerror=null;this.src='./images/placeholder.svg'">
-                            <span class="card-badge"><i class="fas fa-cart-shopping"></i> E-commerce</span>
+                            <span class="card-badge"><i class="fab fa-java"></i> Spring Boot</span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">Snack Sales Fullstack</h3>
+                            <h3 class="card-title">Snack Sales – Website bán đồ ăn vặt</h3>
                             <p class="card-desc">Hệ thống bán đồ ăn
                                 vặt: giỏ hàng, thanh toán, admin quản lý. Áp
                                 dụng SOLID, Design Patterns.</p>
@@ -245,11 +236,10 @@
                         <div class="card-img-wrap">
                             <img src="./images/Home_DuhocTaiWan.jpg" alt="Huy Hoang" loading="lazy"
                                 onerror="this.onerror=null;this.src='./images/placeholder.svg'">
-                            <span class="card-badge"><i class="fas fa-briefcase"></i> Client</span>
+                            <span class="card-badge"><i class="fas fa-briefcase"></i> <span data-i18n="badge_client">Dự án doanh nghiệp</span></span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">Hệ thống Du học Huy
-                                Hoàng</h3>
+                            <h3 class="card-title">Website Du học Đài Loan – Huy Hoàng</h3>
                             <p class="card-desc">Website tuyển sinh
                                 du học Đài Loan cho Công ty Huy Hoàng: tối ưu
                                 tuyển dụng online, tiếp cận ứng viên và quản lý
@@ -263,10 +253,10 @@
                         <div class="card-img-wrap">
                             <img src="./images/Computer vision.jpg" alt="AI Computer Vision OCR" loading="lazy"
                                 onerror="this.onerror=null;this.src='./images/placeholder.svg'">
-                            <span class="card-badge"><i class="fas fa-eye"></i> CV</span>
+                            <span class="card-badge"><i class="fas fa-eye"></i> Computer Vision</span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">AI Computer Vision OCR</h3>
+                            <h3 class="card-title">AI Vision OCR – Trích xuất văn bản từ thẻ</h3>
                             <p class="card-desc">Trích xuất văn bản
                                 tự động từ thẻ bằng OpenCV & OCR, trả dữ liệu
                                 có cấu trúc thay cho nhập tay.</p>
@@ -605,7 +595,7 @@
                         <div class="topic-chips" id="topicChips">
                             <label class="topic-chip"><input type="radio" name="topic" value="collab" checked><span><i class="fas fa-handshake"></i> <span data-i18n="topic_collab">Hợp tác dự án</span></span></label>
                             <label class="topic-chip"><input type="radio" name="topic" value="job"><span><i class="fas fa-briefcase"></i> <span data-i18n="topic_job">Cơ hội việc làm</span></span></label>
-                            <label class="topic-chip"><input type="radio" name="topic" value="consult"><span><i class="fas fa-lightbulb"></i> <span data-i18n="topic_consult">Tư vấn kỹ thuật</span></span></label>
+                            <label class="topic-chip"><input type="radio" name="topic" value="consult"><span><i class="fas fa-lightbulb"></i> <span data-i18n="topic_consult">Tư vấn giải pháp</span></span></label>
                             <label class="topic-chip"><input type="radio" name="topic" value="other"><span><i class="fas fa-comment"></i> <span data-i18n="topic_other">Khác</span></span></label>
                         </div>
                     </fieldset>

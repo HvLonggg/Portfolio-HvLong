@@ -105,14 +105,23 @@ function initializeProjectImageZoom() {
             imageWrap.style.setProperty('--zoom-y', '50%');
         });
 
-        imageWrap.addEventListener('click', () => {
-            showImageFullscreen(projectImage);
-        });
+        const openProjectGallery = () => {
+            const key = imageWrap.closest('[data-project]')?.dataset.project;
+            const item = key && data[key];
+            if (item?.images?.length) {
+                const localized = window.i18n?.localizeItem(key, item) || item;
+                openLightbox(item.images, 0, localized.title);
+            } else {
+                showImageFullscreen(projectImage);
+            }
+        };
+
+        imageWrap.addEventListener('click', openProjectGallery);
 
         imageWrap.addEventListener('keydown', (event) => {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-                showImageFullscreen(projectImage);
+                openProjectGallery();
             }
         });
     });
@@ -360,16 +369,40 @@ window.addEventListener('resize', () => {
 // ==========================================
 // 4. TAB SWITCHING
 // ==========================================
+const TAB_ORDER = ['projects', 'skills', 'journey'];
+
 function switchTab(tabId) {
+    const panel = document.getElementById(tabId);
+    if (!panel) return;
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    
-    const btns = document.querySelectorAll('.tab-btn');
-    if (tabId === 'projects') btns[0].classList.add('active');
-    if (tabId === 'skills') btns[1].classList.add('active');
-    if (tabId === 'journey') btns[2].classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+    });
+    panel.classList.add('active');
+
+    const btn = document.querySelectorAll('.tab-btn')[TAB_ORDER.indexOf(tabId)];
+    if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+    }
+    // Panel mới hiển thị: các phần tử fade-reveal bên trong cần được hiện ngay.
+    panel.querySelectorAll('.fade-reveal').forEach(el => el.classList.add('visible'));
+    moveTabIndicator();
 }
+
+function moveTabIndicator() {
+    const indicator = document.getElementById('tabIndicator');
+    const active = document.querySelector('.tab-btn.active');
+    if (!indicator || !active) return;
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+
+window.addEventListener('resize', moveTabIndicator);
+window.addEventListener('load', moveTabIndicator);
+window.addEventListener('languagechange', () => requestAnimationFrame(moveTabIndicator));
+document.fonts?.ready.then(moveTabIndicator);
 
 // ==========================================
 // 5. TOGGLE PROJECTS (XEM THÊM/THU GỌN)
@@ -395,45 +428,113 @@ originalItems.forEach(item => {
     track.appendChild(item.cloneNode(true));
 });
 
+const sliderContainer = document.getElementById('slider-container');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 let scrollPos = 0;
-let baseSpeed = 0.8;
-const maxSpeed = 15.0;
-let targetVelocity = -baseSpeed;
-let currentVelocity = -baseSpeed;
+const baseSpeed = reduceMotion ? 0 : 0.55;   // px / frame (60fps)
+let autoDirection = -1;
+let velocity = -baseSpeed;                    // vận tốc hiện tại
+let nudgeRemaining = 0;                       // quãng đường còn lại khi bấm mũi tên
+let sliderHovered = false;
+let lastSliderTime = performance.now();
+const drag = { active: false, moved: false, startX: 0, lastX: 0, lastT: 0, v: 0, pointerId: null };
 
-function animateSlider() {
-    currentVelocity += (targetVelocity - currentVelocity) * 0.05;
-    scrollPos += currentVelocity;
+function sliderCycleWidth() {
+    const first = track.children[0];
+    const clone = track.children[originalItems.length];
+    return first && clone ? clone.offsetLeft - first.offsetLeft : 0;
+}
 
-    const itemWidth = 380;
-    const totalWidth = itemWidth * originalItems.length;
+function wrapSlider() {
+    const cycle = sliderCycleWidth();
+    if (!cycle) return;
+    while (scrollPos <= -cycle) scrollPos += cycle;
+    while (scrollPos > 0) scrollPos -= cycle;
+}
 
-    if (scrollPos <= -totalWidth) {
-        scrollPos += totalWidth;
-    } else if (scrollPos > 0) {
-        scrollPos -= totalWidth;
-    }
+function animateSlider(now) {
+    const dt = Math.min((now - lastSliderTime) / 16.667, 3);
+    lastSliderTime = now;
 
-    track.style.transform = `translateX(${scrollPos}px)`;
-
-    if (Math.abs(targetVelocity) > baseSpeed) {
-        if (targetVelocity > 0) {
-            targetVelocity -= 0.2;
-            if (targetVelocity < -baseSpeed) targetVelocity = -baseSpeed;
+    if (!drag.active) {
+        if (Math.abs(nudgeRemaining) > 0.5) {
+            // Trượt mượt đúng 1 thẻ khi bấm mũi tên (easing theo quãng còn lại).
+            const step = nudgeRemaining * 0.12 * dt;
+            scrollPos += step;
+            nudgeRemaining -= step;
+            velocity = autoDirection * baseSpeed;
         } else {
-            targetVelocity += 0.2;
-            if (targetVelocity > -baseSpeed) targetVelocity = -baseSpeed;
+            nudgeRemaining = 0;
+            const target = sliderHovered ? 0 : autoDirection * baseSpeed;
+            velocity += (target - velocity) * 0.06 * dt;
+            scrollPos += velocity * dt;
         }
-    } else {
-        targetVelocity = -baseSpeed;
     }
-    
+
+    wrapSlider();
+    track.style.transform = `translate3d(${scrollPos}px,0,0)`;
     requestAnimationFrame(animateSlider);
 }
 
 function boostSpeed(direction) {
-    targetVelocity = direction * maxSpeed;
+    const cycle = sliderCycleWidth();
+    const step = cycle / originalItems.length || 388;
+    nudgeRemaining += direction * step;
+    autoDirection = direction > 0 ? 1 : -1;
 }
+
+track.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sliderHovered = true; });
+track.addEventListener('pointerleave', () => { sliderHovered = false; });
+
+sliderContainer.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.slider-arrow') || e.button !== 0) return;
+    drag.active = true;
+    drag.moved = false;
+    drag.startX = drag.lastX = e.clientX;
+    drag.lastT = performance.now();
+    drag.v = 0;
+    drag.pointerId = e.pointerId;
+    nudgeRemaining = 0;
+});
+
+window.addEventListener('pointermove', (e) => {
+    if (!drag.active || e.pointerId !== drag.pointerId) return;
+    const dx = e.clientX - drag.lastX;
+    if (!drag.moved && Math.abs(e.clientX - drag.startX) > 6) {
+        drag.moved = true;
+        sliderContainer.classList.add('dragging');
+        sliderContainer.setPointerCapture?.(e.pointerId);
+    }
+    if (!drag.moved) return;
+    const now = performance.now();
+    scrollPos += dx;
+    drag.v = dx / Math.max(1, (now - drag.lastT) / 16.667);
+    drag.lastX = e.clientX;
+    drag.lastT = now;
+});
+
+function endSliderDrag() {
+    if (!drag.active) return;
+    drag.active = false;
+    sliderContainer.classList.remove('dragging');
+    if (drag.moved) {
+        // Quán tính sau khi thả tay, rồi trở lại tốc độ tự chạy.
+        velocity = Math.max(-40, Math.min(40, drag.v));
+        if (Math.abs(drag.v) > 1) autoDirection = drag.v > 0 ? 1 : -1;
+    }
+}
+window.addEventListener('pointerup', endSliderDrag);
+window.addEventListener('pointercancel', endSliderDrag);
+
+// Ngăn click "Xem chi tiết" khi người dùng vừa kéo slider.
+sliderContainer.addEventListener('click', (e) => {
+    if (drag.moved) {
+        e.stopPropagation();
+        e.preventDefault();
+        drag.moved = false;
+    }
+}, true);
 
 requestAnimationFrame(animateSlider);
 
@@ -449,6 +550,8 @@ const hTech = document.getElementById('header-tech');
 const hFeatures = document.getElementById('header-features');
 const hResult = document.getElementById('header-result');
 let activeModalKey = null;
+let lastFocusedBeforeModal = null;
+const modalGallery = { key: null, images: [], index: 0, title: '' };
 
 function openModal(key) {
     const item = window.i18n?.localizeItem(key, data[key]) || data[key];
@@ -473,46 +576,50 @@ function openModal(key) {
         hResult.innerText = window.i18n?.t('project_result') || 'Kết quả';
     }
 
-    // Xử lý hình ảnh
+    const kicker = document.getElementById('m-kicker');
+    if (kicker) kicker.innerText = window.i18n?.t(`cat_${item.category}`) || '';
+
+    // Xử lý hình ảnh: giữ vị trí ảnh nếu chỉ đổi ngôn ngữ trong lúc modal mở.
+    const keepIndex = modalGallery.key === key ? modalGallery.index : 0;
+    modalGallery.key = key;
+    modalGallery.images = item.images?.length ? item.images : (item.img ? [item.img] : ['./images/placeholder.svg']);
+    modalGallery.title = item.title;
+    mainImg.alt = item.title;
     mainImg.onerror = function() { this.onerror = null; this.src = './images/placeholder.svg'; };
-    if (item.images && item.images.length > 0) {
-        mainImg.src = item.images[0];
-        galleryDiv.innerHTML = '';
-        item.images.forEach((imgUrl, index) => {
-            const thumb = document.createElement('img');
-            thumb.src = imgUrl;
-            thumb.className = 'gallery-thumb';
-            if (index === 0) thumb.classList.add('active');
-            thumb.onclick = function() {
-                mainImg.src = imgUrl;
-                document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
-                thumb.classList.add('active');
-            };
-            thumb.onerror = function() { this.onerror = null; this.src = './images/placeholder.svg'; };
-            galleryDiv.appendChild(thumb);
-        });
-    } else {
-        mainImg.src = item.img || '';
-        galleryDiv.innerHTML = '';
-    }
+    galleryDiv.innerHTML = '';
+    modalGallery.images.forEach((imgUrl, index) => {
+        const thumb = document.createElement('img');
+        thumb.src = imgUrl;
+        thumb.alt = `${item.title} ${index + 1}`;
+        thumb.loading = 'lazy';
+        thumb.className = 'gallery-thumb';
+        thumb.onclick = () => showModalImage(index);
+        thumb.onerror = function() { this.onerror = null; this.src = './images/placeholder.svg'; };
+        galleryDiv.appendChild(thumb);
+    });
+    modalImgWrap.closest('.modal-img-section').classList.toggle('single-image', modalGallery.images.length < 2);
+    showModalImage(Math.min(keepIndex, modalGallery.images.length - 1), true);
 
     // Công nghệ
     const techDiv = document.getElementById('m-tech');
     techDiv.innerHTML = '';
     if (item.tech) {
         item.tech.forEach(t => {
-            const tag = document.createElement('span');
             if (item.category !== 'project') {
-                tag.style.display = 'block';
-                tag.style.marginBottom = '5px';
-                tag.style.fontSize = '0.95rem';
-                tag.style.color = '#ccc';
-                tag.innerHTML = `<i class="fas fa-check" style="color:#8b5cf6; margin-right:8px;"></i> ${t}`;
+                const line = document.createElement('div');
+                line.className = 'tech-line';
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-circle-check';
+                const text = document.createElement('span');
+                text.textContent = t;
+                line.append(icon, text);
+                techDiv.appendChild(line);
             } else {
+                const tag = document.createElement('span');
                 tag.className = 'tech-tag';
                 tag.innerText = t;
+                techDiv.appendChild(tag);
             }
-            techDiv.appendChild(tag);
         });
     }
 
@@ -534,18 +641,61 @@ function openModal(key) {
     const extra = document.getElementById('m-extra');
     extra.innerHTML = '';
     if (item.category === 'project' && item.link) {
-        extra.innerHTML = `<a href="${item.link}" target="_blank" class="btn btn-primary" style="width:100%; justify-content:center;"><i class="fab fa-github"></i> ${window.i18n?.t('view_github') || 'Xem Code Github'}</a>`;
+        extra.innerHTML = `<a href="${item.link}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> ${window.i18n?.t('view_github') || 'Xem Code Github'}</a>`;
     }
 
+    if (!modal.classList.contains('open')) {
+        modal.querySelector('.modal-content').scrollTop = 0;
+        lastFocusedBeforeModal = document.activeElement;
+    }
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => modal.querySelector('.close-modal')?.focus({ preventScroll: true }));
 }
 
 function closeModal() {
     modal.classList.remove('open');
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
     activeModalKey = null;
+    modalGallery.key = null;
+    lastFocusedBeforeModal?.focus?.({ preventScroll: true });
 }
+
+function showModalImage(index, instant = false) {
+    const total = modalGallery.images.length;
+    if (!total) return;
+    modalGallery.index = (index + total) % total;
+    const src = modalGallery.images[modalGallery.index];
+    const apply = () => {
+        mainImg.src = src;
+        mainImg.classList.remove('swapping');
+    };
+    if (instant) apply();
+    else {
+        mainImg.classList.add('swapping');
+        setTimeout(apply, 160);
+    }
+    galleryDiv.querySelectorAll('.gallery-thumb').forEach((thumb, i) => {
+        const active = i === modalGallery.index;
+        thumb.classList.toggle('active', active);
+        if (active && !instant) thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+    document.getElementById('modalCounter').textContent = `${modalGallery.index + 1} / ${total}`;
+}
+
+document.getElementById('modalPrev').addEventListener('click', () => showModalImage(modalGallery.index - 1));
+document.getElementById('modalNext').addEventListener('click', () => showModalImage(modalGallery.index + 1));
+mainImg.addEventListener('click', openFullscreen);
+
+// Vuốt trái/phải trên ảnh modal (mobile).
+let modalTouchX = null;
+modalImgWrap.addEventListener('touchstart', (e) => { modalTouchX = e.touches[0].clientX; }, { passive: true });
+modalImgWrap.addEventListener('touchend', (e) => {
+    if (modalTouchX === null) return;
+    const dx = e.changedTouches[0].clientX - modalTouchX;
+    if (Math.abs(dx) > 45) showModalImage(modalGallery.index + (dx < 0 ? 1 : -1));
+    modalTouchX = null;
+});
 
 window.addEventListener('languagechange', () => {
     if (currentViewCount !== null) {
@@ -571,67 +721,186 @@ modal.addEventListener('click', (e) => {
 });
 
 // ==========================================
-// 8. FULLSCREEN IMAGE
+// 8. LIGHTBOX - XEM ẢNH TOÀN MÀN HÌNH
 // ==========================================
 const fullscreenOverlay = document.getElementById('fullscreenOverlay');
 const fullscreenImg = document.getElementById('fullscreenImg');
+const lbStage = document.getElementById('lbStage');
+const lbThumbs = document.getElementById('lbThumbs');
+const lbCounter = document.getElementById('lbCounter');
+const lbCaption = document.getElementById('lbCaption');
+const lbZoomBtn = document.getElementById('lbZoom');
+const lightbox = { images: [], index: 0, title: '', zoomed: false };
 
 function openFullscreen() {
-    showImageFullscreen(mainImg);
+    openLightbox(modalGallery.images, modalGallery.index, modalGallery.title);
 }
 
+// Giữ tương thích: mở 1 ảnh đơn lẻ.
 function showImageFullscreen(sourceImage) {
-    fullscreenImg.src = sourceImage.currentSrc || sourceImage.src;
-    fullscreenImg.alt = sourceImage.alt || window.i18n?.t('fullscreen_alt') || 'Ảnh dự án phóng to';
+    openLightbox([sourceImage.currentSrc || sourceImage.src], 0, sourceImage.alt || '');
+}
+
+function openLightbox(images, index = 0, title = '') {
+    if (!images?.length) return;
+    lightbox.images = images;
+    lightbox.title = title;
+    lbThumbs.innerHTML = '';
+    images.forEach((src, i) => {
+        const thumb = document.createElement('img');
+        thumb.src = src;
+        thumb.alt = `${title} ${i + 1}`;
+        thumb.loading = 'lazy';
+        thumb.onerror = function() { this.onerror = null; this.src = './images/placeholder.svg'; };
+        thumb.addEventListener('click', (e) => { e.stopPropagation(); showLightboxImage(i); });
+        lbThumbs.appendChild(thumb);
+    });
+    fullscreenOverlay.classList.toggle('single-image', images.length < 2);
+    showLightboxImage(index, true);
     fullscreenOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
 
-function closeFullscreen() {
-    fullscreenOverlay.classList.remove('active');
-    document.body.style.overflow = 'auto';
+function showLightboxImage(index, instant = false) {
+    const total = lightbox.images.length;
+    lightbox.index = (index + total) % total;
+    setLightboxZoom(false);
+    const src = lightbox.images[lightbox.index];
+    const apply = () => {
+        fullscreenImg.onerror = function() { this.onerror = null; this.src = './images/placeholder.svg'; };
+        fullscreenImg.src = src;
+        fullscreenImg.alt = `${lightbox.title || window.i18n?.t('fullscreen_alt') || 'Ảnh'} (${lightbox.index + 1}/${total})`;
+        fullscreenImg.classList.remove('swapping');
+    };
+    if (instant) apply();
+    else {
+        fullscreenImg.classList.add('swapping');
+        setTimeout(apply, 150);
+    }
+    lbCounter.textContent = `${lightbox.index + 1} / ${total}`;
+    lbCaption.textContent = lightbox.title;
+    lbThumbs.querySelectorAll('img').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === lightbox.index);
+        if (i === lightbox.index && !instant) thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
 }
 
-// Đóng fullscreen khi click vào overlay
+function setLightboxZoom(on, event) {
+    lightbox.zoomed = on;
+    lbStage.classList.toggle('zoomed', on);
+    lbZoomBtn.innerHTML = on ? '<i class="fas fa-magnifying-glass-minus"></i>' : '<i class="fas fa-magnifying-glass-plus"></i>';
+    if (on) {
+        panLightbox(event);
+    } else {
+        fullscreenImg.style.transform = '';
+        fullscreenImg.style.transformOrigin = '';
+    }
+}
+
+function panLightbox(event) {
+    if (!lightbox.zoomed) return;
+    const rect = fullscreenImg.getBoundingClientRect();
+    const x = event ? ((event.clientX - rect.left) / rect.width) * 100 : 50;
+    const y = event ? ((event.clientY - rect.top) / rect.height) * 100 : 50;
+    fullscreenImg.style.transformOrigin = `${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`;
+    fullscreenImg.style.transform = 'scale(2.2)';
+}
+
+function closeFullscreen() {
+    fullscreenOverlay.classList.remove('active');
+    setLightboxZoom(false);
+    if (!modal.classList.contains('open')) document.body.style.overflow = '';
+}
+
+fullscreenImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setLightboxZoom(!lightbox.zoomed, e);
+});
+fullscreenImg.addEventListener('mousemove', (e) => {
+    if (!lightbox.zoomed) return;
+    // Khi đang zoom, origin bám theo vị trí chuột (tính trên kích thước gốc).
+    const box = lbStage.getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width) * 100;
+    const y = ((e.clientY - box.top) / box.height) * 100;
+    fullscreenImg.style.transformOrigin = `${x}% ${y}%`;
+});
+lbZoomBtn.addEventListener('click', (e) => { e.stopPropagation(); setLightboxZoom(!lightbox.zoomed); });
+document.getElementById('lbPrev').addEventListener('click', (e) => { e.stopPropagation(); showLightboxImage(lightbox.index - 1); });
+document.getElementById('lbNext').addEventListener('click', (e) => { e.stopPropagation(); showLightboxImage(lightbox.index + 1); });
+
 fullscreenOverlay.addEventListener('click', (e) => {
-    if (e.target === fullscreenOverlay || e.target === fullscreenImg) {
-        closeFullscreen();
-    }
+    if (e.target === fullscreenOverlay || e.target === lbStage) closeFullscreen();
 });
 
-// Đóng fullscreen khi nhấn ESC
+let lbTouchX = null;
+lbStage.addEventListener('touchstart', (e) => { lbTouchX = e.touches[0].clientX; }, { passive: true });
+lbStage.addEventListener('touchend', (e) => {
+    if (lbTouchX === null || lightbox.zoomed) return;
+    const dx = e.changedTouches[0].clientX - lbTouchX;
+    if (Math.abs(dx) > 45) showLightboxImage(lightbox.index + (dx < 0 ? 1 : -1));
+    lbTouchX = null;
+});
+
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && fullscreenOverlay.classList.contains('active')) {
-        closeFullscreen();
+    if (fullscreenOverlay.classList.contains('active')) {
+        if (e.key === 'Escape') closeFullscreen();
+        else if (e.key === 'ArrowRight') showLightboxImage(lightbox.index + 1);
+        else if (e.key === 'ArrowLeft') showLightboxImage(lightbox.index - 1);
+        return;
+    }
+    if (modal.classList.contains('open')) {
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowRight') showModalImage(modalGallery.index + 1);
+        else if (e.key === 'ArrowLeft') showModalImage(modalGallery.index - 1);
     }
 });
 
 // ==========================================
-// 9. CONTACT FORM - GỬI EMAIL TRỰC TIẾP
+// 9. CONTACT FORM - VALIDATE & SOẠN EMAIL
 // ==========================================
-function sendMessage(event) {
-    event?.preventDefault();
+const CONTACT_EMAIL = 'hvlongg@gmail.com';
+const contactForm = document.getElementById('contactForm');
+const MSG_MIN = 10;
 
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.classList.toggle('error', type === 'error');
+    toast.querySelector('i').className = type === 'error' ? 'fas fa-circle-exclamation' : 'fas fa-check-circle';
+    toast.querySelector('span').innerText = message;
+    toast.classList.add('show');
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function validateField(input) {
+    const field = input.closest('.field');
+    const value = input.value.trim();
+    let ok = value.length > 0;
+    if (input.type === 'email') ok = ok && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    if (input.tagName === 'TEXTAREA') ok = value.length >= MSG_MIN;
+    field.classList.toggle('invalid', !ok);
+    field.classList.toggle('valid', ok);
+    return ok;
+}
+
+function collectContactPayload() {
     const nameInput = document.getElementById('c-name');
     const emailInput = document.getElementById('c-email');
     const messageInput = document.getElementById('c-msg');
+    const results = [nameInput, emailInput, messageInput].map(validateField);
+    if (results.includes(false)) {
+        showToast(window.i18n?.t('form_fix') || 'Vui lòng kiểm tra lại các trường được đánh dấu', 'error');
+        contactForm.querySelector('.field.invalid .form-input')?.focus();
+        return null;
+    }
+
     const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const message = messageInput.value.trim();
+    const topicInput = contactForm.querySelector('input[name="topic"]:checked');
+    const topic = topicInput ? (window.i18n?.t(`topic_${topicInput.value}`) || topicInput.value) : '';
 
-    if (!name || !email || !message) {
-        alert(window.i18n?.t('fill_all') || 'Vui lòng điền đầy đủ thông tin!');
-        return;
-    }
-
-    if (!emailInput.checkValidity()) {
-        alert(window.i18n?.t('invalid_email') || 'Vui lòng nhập địa chỉ email hợp lệ!');
-        emailInput.focus();
-        return;
-    }
-
-    const recipient = 'hvlongg@gmail.com';
-    const subject = window.i18n?.t('email_subject', name) || `Liên hệ từ ${name} - Portfolio Hoàng Văn Long`;
+    const subject = `[${topic}] ` + (window.i18n?.t('email_subject', name) || `Liên hệ từ ${name} - Portfolio Hoàng Văn Long`);
     const body = [
         window.i18n?.t('email_greeting') || 'Xin chào Hoàng Văn Long,',
         '',
@@ -640,50 +909,223 @@ function sendMessage(event) {
         window.i18n?.t('sender_info') || 'Thông tin người gửi:',
         `- ${window.i18n?.t('sender_name') || 'Họ tên'}: ${name}`,
         `- ${window.i18n?.t('reply_email') || 'Email phản hồi'}: ${email}`,
+        `- ${window.i18n?.t('topic_label') || 'Chủ đề'}: ${topic}`,
         '',
         window.i18n?.t('email_footer') || 'Tin nhắn này được soạn từ Portfolio Website.'
     ].join('\n');
+    return { subject, body };
+}
+
+function sendMessage(event) {
+    event?.preventDefault();
+    const payload = collectContactPayload();
+    if (!payload) return;
 
     const gmailComposeUrl =
         'https://mail.google.com/mail/?view=cm&fs=1' +
-        `&to=${encodeURIComponent(recipient)}` +
-        `&su=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
+        `&to=${encodeURIComponent(CONTACT_EMAIL)}` +
+        `&su=${encodeURIComponent(payload.subject)}` +
+        `&body=${encodeURIComponent(payload.body)}`;
 
-    const toast = document.getElementById('toast');
-    toast.querySelector('span').innerText = window.i18n?.t('composing_email') || 'Đang chuyển tới trang soạn email...';
-    toast.classList.add('show');
+    const sendBtn = document.getElementById('sendBtn');
+    sendBtn.classList.add('loading');
+    sendBtn.disabled = true;
+    showToast(window.i18n?.t('composing_email') || 'Đang chuyển tới trang soạn email...');
 
-    setTimeout(() => window.location.assign(gmailComposeUrl), 350);
+    // Mở tab mới để người dùng không rời portfolio; fallback sang tab hiện tại nếu bị chặn popup.
+    setTimeout(() => {
+        const win = window.open(gmailComposeUrl, '_blank', 'noopener');
+        if (!win) window.location.assign(gmailComposeUrl);
+        sendBtn.classList.remove('loading');
+        sendBtn.disabled = false;
+    }, 450);
 }
 
+document.getElementById('mailtoBtn')?.addEventListener('click', () => {
+    const payload = collectContactPayload();
+    if (!payload) return;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+});
+
+contactForm?.querySelectorAll('.form-input').forEach((input) => {
+    input.addEventListener('blur', () => { if (input.value.trim()) validateField(input); });
+    input.addEventListener('input', () => {
+        if (input.closest('.field').classList.contains('invalid')) validateField(input);
+    });
+});
+
+const msgInput = document.getElementById('c-msg');
+const charCount = document.getElementById('charCount');
+msgInput?.addEventListener('input', () => {
+    charCount.textContent = `${msgInput.value.length} / ${msgInput.maxLength}`;
+});
+
+// Sao chép email / số điện thoại.
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        return ok;
+    }
+}
+window.copyText = copyText;
+
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+        const ok = await copyText(btn.dataset.copy);
+        if (ok) {
+            btn.classList.add('copied');
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            showToast(window.i18n?.t('copied') || 'Đã sao chép!');
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = '<i class="far fa-copy"></i>';
+            }, 1800);
+        } else {
+            showToast(window.i18n?.t('copy_failed') || 'Không thể sao chép', 'error');
+        }
+    });
+});
+
 // ==========================================
-// 10. INTERSECTION OBSERVER
+// 10. INTERSECTION OBSERVER & HIỆU ỨNG CUỘN
 // ==========================================
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
     });
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.fade-reveal').forEach(el => observer.observe(el));
 
-// Contact cards animation
 const contactObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            const cards = entry.target.querySelectorAll('.contact-card');
-            cards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.classList.add('visible');
-                }, index * 100);
+            entry.target.querySelectorAll('.contact-card').forEach((card, index) => {
+                setTimeout(() => card.classList.add('visible'), index * 70);
             });
             contactObserver.unobserve(entry.target);
         }
     });
-}, { threshold: 0.2 });
+}, { threshold: 0.15 });
 
 const contactGrid = document.getElementById('contactGrid');
-if (contactGrid) {
-    contactObserver.observe(contactGrid);
+if (contactGrid) contactObserver.observe(contactGrid);
+
+// Đếm số trong hero stats.
+const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count) || 0;
+        const start = performance.now();
+        const duration = reduceMotion ? 0 : 1400;
+        const tick = (now) => {
+            const p = duration ? Math.min(1, (now - start) / duration) : 1;
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        statObserver.unobserve(el);
+    });
+}, { threshold: 0.6 });
+document.querySelectorAll('.stat-num').forEach(el => statObserver.observe(el));
+
+// Thanh tiến trình cuộn, nav thu gọn, nút lên đầu trang, highlight menu.
+const scrollProgress = document.getElementById('scrollProgress');
+const mainNav = document.getElementById('mainNav');
+const backToTop = document.getElementById('backToTop');
+const navSectionLinks = document.querySelectorAll('.nav-links a[data-section]');
+let scrollTicking = false;
+
+function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const y = window.scrollY;
+    scrollProgress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    mainNav.classList.toggle('scrolled', y > 30);
+    backToTop.classList.toggle('show', y > 700);
+
+    let current = null;
+    ['tab-section', 'featured-activities', 'contact'].forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top < window.innerHeight * 0.4) current = id;
+    });
+    navSectionLinks.forEach(link => link.classList.toggle('active', link.dataset.section === current));
+    scrollTicking = false;
 }
+window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(onScroll);
+    }
+}, { passive: true });
+onScroll();
+
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+// ==========================================
+// 11. HIỆU ỨNG HOVER CAO CẤP (chỉ thiết bị có chuột)
+// ==========================================
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (finePointer && !reduceMotion) {
+    // Ánh sáng nền đi theo con trỏ.
+    const glow = document.getElementById('cursorGlow');
+    let glowX = -500, glowY = -500, glowRaf = null;
+    window.addEventListener('pointermove', (e) => {
+        glowX = e.clientX;
+        glowY = e.clientY;
+        if (!glowRaf) glowRaf = requestAnimationFrame(() => {
+            glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
+            glowRaf = null;
+        });
+    }, { passive: true });
+
+    // Thẻ nghiêng 3D + spotlight theo vị trí chuột.
+    document.querySelectorAll('.tilt').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            el.style.setProperty('--mx', `${px * 100}%`);
+            el.style.setProperty('--my', `${py * 100}%`);
+            el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 6}deg) rotateY(${(px - 0.5) * 8}deg) translateY(-8px)`;
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+
+    document.querySelectorAll('.contact-card').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    });
+
+    // Nút "nam châm" hút nhẹ theo con trỏ.
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const x = e.clientX - r.left - r.width / 2;
+            const y = e.clientY - r.top - r.height / 2;
+            btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
+        });
+        btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+}
+
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+

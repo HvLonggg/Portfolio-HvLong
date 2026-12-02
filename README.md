@@ -189,11 +189,10 @@ If you find this project helpful, please give it a ⭐ on GitHub!
 
 <div align="center">
 
-## 🚀 Deploy lên Vercel (giữ ảnh riêng tư khỏi GitHub)
+## 🚀 Deploy lên Vercel
 
-Thư mục `images/` **không** được đưa lên GitHub (xem `.gitignore`), chỉ còn `images/placeholder.svg`.
-Vì vậy hãy deploy bằng **Vercel CLI từ máy local** — CLI upload thẳng thư mục trên máy (theo `.vercelignore`),
-nên website trên Vercel vẫn có đầy đủ ảnh.
+Site là HTML tĩnh, không cần build. Có thể deploy bằng **Vercel CLI từ máy local**
+(hoặc "Import Git Repository" trên vercel.com — repo đã chứa đủ thư mục `images/`).
 
 ```bash
 # 1. Cài CLI (một lần) — cần Node.js
@@ -217,7 +216,6 @@ vercel --prod
 
 Mỗi lần cập nhật: sửa code → `vercel --prod`.
 
-> ⚠️ **Không** dùng tính năng "Import Git Repository" của Vercel cho repo này: bản build từ GitHub sẽ không có ảnh.
 > `vercel.json` đã cấu hình sẵn cache cho ảnh/JS/CSS và các header bảo mật.
 
 ---

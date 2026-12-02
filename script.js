@@ -439,6 +439,7 @@ let autoDirection = -1;
 let velocity = -baseSpeed;                    // vận tốc hiện tại
 let nudgeRemaining = 0;                       // quãng đường còn lại khi bấm mũi tên
 let sliderHovered = false;
+let sliderPauseUntil = 0;
 let lastSliderTime = performance.now();
 const drag = { active: false, moved: false, startX: 0, lastX: 0, lastT: 0, v: 0, pointerId: null };
 
@@ -461,14 +462,15 @@ function animateSlider(now) {
 
     if (!drag.active) {
         if (Math.abs(nudgeRemaining) > 0.5) {
-            // Trượt mượt đúng 1 thẻ khi bấm mũi tên (easing theo quãng còn lại).
-            const step = nudgeRemaining * 0.12 * dt;
+            // Trượt mượt đúng từng thẻ (easing theo quãng còn lại).
+            const step = nudgeRemaining * (1 - Math.pow(0.82, dt));
             scrollPos += step;
             nudgeRemaining -= step;
-            velocity = autoDirection * baseSpeed;
+            velocity = 0;
         } else {
             nudgeRemaining = 0;
-            const target = sliderHovered ? 0 : autoDirection * baseSpeed;
+            const paused = sliderHovered || now < sliderPauseUntil;
+            const target = paused ? 0 : autoDirection * baseSpeed;
             velocity += (target - velocity) * 0.06 * dt;
             scrollPos += velocity * dt;
         }
@@ -476,18 +478,54 @@ function animateSlider(now) {
 
     wrapSlider();
     track.style.transform = `translate3d(${scrollPos}px,0,0)`;
+    updateSliderDots();
     requestAnimationFrame(animateSlider);
 }
 
+const sliderStep = () => (sliderCycleWidth() / originalItems.length) || 322;
+
 function boostSpeed(direction) {
-    const cycle = sliderCycleWidth();
-    const step = cycle / originalItems.length || 388;
-    nudgeRemaining += direction * step;
+    const step = sliderStep();
+    // Căn về mép thẻ gần nhất rồi trượt thêm 1 thẻ theo hướng bấm.
+    const pos = -(scrollPos + nudgeRemaining);
+    const idx = direction < 0 ? Math.floor(pos / step + 0.05) + 1 : Math.ceil(pos / step - 0.05) - 1;
+    nudgeRemaining += -(idx * step - pos);
     autoDirection = direction > 0 ? 1 : -1;
+    sliderPauseUntil = performance.now() + 3500;
 }
 
-track.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sliderHovered = true; });
-track.addEventListener('pointerleave', () => { sliderHovered = false; });
+// Chấm chỉ vị trí (hiển thị trên mobile)
+const sliderDots = document.getElementById('sliderDots');
+if (sliderDots) {
+    originalItems.forEach(() => sliderDots.appendChild(document.createElement('i')));
+}
+let lastDot = -1;
+function updateSliderDots() {
+    if (!sliderDots) return;
+    const n = originalItems.length;
+    const idx = ((Math.round(-scrollPos / sliderStep()) % n) + n) % n;
+    if (idx === lastDot) return;
+    lastDot = idx;
+    [...sliderDots.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+// Máy tính: giữ chuột trên slider ~3 giây thì mới tạm dừng.
+let sliderHoverTimer = null;
+track.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(sliderHoverTimer);
+    sliderHoverTimer = setTimeout(() => { sliderHovered = true; }, 3000);
+});
+track.addEventListener('pointerleave', () => {
+    clearTimeout(sliderHoverTimer);
+    sliderHovered = false;
+});
+
+// Cảm ứng: chạm vào ảnh/thẻ (không phải nút) để trượt sang thẻ kế tiếp.
+track.addEventListener('click', (e) => {
+    if (drag.lastType === 'mouse' || e.target.closest('button, a')) return;
+    boostSpeed(-1);
+});
 
 sliderContainer.addEventListener('pointerdown', (e) => {
     if (e.target.closest('.slider-arrow') || e.button !== 0) return;
@@ -497,6 +535,8 @@ sliderContainer.addEventListener('pointerdown', (e) => {
     drag.lastT = performance.now();
     drag.v = 0;
     drag.pointerId = e.pointerId;
+    drag.lastType = e.pointerType;
+    drag.startPos = scrollPos + nudgeRemaining;
     nudgeRemaining = 0;
 });
 
@@ -520,11 +560,22 @@ function endSliderDrag() {
     if (!drag.active) return;
     drag.active = false;
     sliderContainer.classList.remove('dragging');
-    if (drag.moved) {
-        // Quán tính sau khi thả tay, rồi trở lại tốc độ tự chạy.
+    if (!drag.moved) return;
+    if (drag.lastType === 'mouse') {
+        // Chuột: quán tính sau khi thả, rồi trở lại tốc độ tự chạy.
         velocity = Math.max(-40, Math.min(40, drag.v));
         if (Math.abs(drag.v) > 1) autoDirection = drag.v > 0 ? 1 : -1;
+        return;
     }
+    // Cảm ứng: căn mượt vào thẻ theo hướng vuốt.
+    const step = sliderStep();
+    const pos = -scrollPos;
+    const swipedForward = (scrollPos - drag.startPos) < 0 || drag.v < -2;
+    const fast = Math.abs(drag.v) > 18 ? 1 : 0;
+    const idx = swipedForward ? Math.ceil(pos / step) + fast : Math.floor(pos / step) - fast;
+    nudgeRemaining = -(idx * step - pos);
+    velocity = 0;
+    sliderPauseUntil = performance.now() + 3500;
 }
 window.addEventListener('pointerup', endSliderDrag);
 window.addEventListener('pointercancel', endSliderDrag);
@@ -1102,6 +1153,28 @@ if (finePointer && !reduceMotion) {
     });
 
 }
+
+// ==========================================
+// 12. LIÊN KẾT LIÊN HỆ
+// ==========================================
+// Link ngoài luôn mở tab mới, an toàn.
+document.querySelectorAll('a[href^="http"]').forEach((a) => {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+});
+// Máy tính không gọi/nhắn được qua tel:/sms: → sao chép số thay vì "bấm không phản hồi".
+const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+document.querySelectorAll('a[href^="tel:"], a[href^="sms:"]').forEach((a) => {
+    a.addEventListener('click', async (e) => {
+        if (isTouchDevice) return;
+        e.preventDefault();
+        const number = a.getAttribute('href').replace(/^(tel|sms):/, '');
+        const ok = await copyText(number);
+        showToast(ok ? (window.i18n?.t('phone_copied') || 'Đã sao chép số điện thoại!') : number, ok ? 'success' : 'error');
+    });
+});
+
+document.getElementById('footerDragon')?.addEventListener('click', () => window.dragonAssistant?.open());
 
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();

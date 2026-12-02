@@ -1,0 +1,6 @@
+# File này có mặt thì Vercel CLI dùng nó thay cho .gitignore,
+# nhờ vậy thư mục images/ (bị .gitignore) VẪN được upload khi deploy từ máy.
+.git
+.vercel
+README.md
+_dragon_test.html

@@ -444,11 +444,62 @@ function makeBellyTexture() {
         const y0 = (i / bands) * 256;
         const h = 256 / bands;
         const g = ctx.createLinearGradient(0, y0, 0, y0 + h);
-        g.addColorStop(0, '#f8eed8');
-        g.addColorStop(0.75, '#ecd9ae');
-        g.addColorStop(1, '#bf9558');
+        g.addColorStop(0, '#fff1c9');
+        g.addColorStop(0.75, '#f6d68a');
+        g.addColorStop(1, '#c98a1e');
         ctx.fillStyle = g;
         ctx.fillRect(0, y0, 64, h);
+    }
+    const t = new THREE.CanvasTexture(cv);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+}
+
+function makeIrisTexture() {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 128;
+    const ctx = cv.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 64);
+    g.addColorStop(0, '#0b1730');
+    g.addColorStop(0.32, '#1f5fd1');
+    g.addColorStop(0.62, '#4cc3ff');
+    g.addColorStop(0.82, '#f6c344');
+    g.addColorStop(1, '#8a5a0c');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(64 + Math.cos(a) * 18, 64 + Math.sin(a) * 18);
+        ctx.lineTo(64 + Math.cos(a) * 52, 64 + Math.sin(a) * 52);
+        ctx.stroke();
+    }
+    const t = new THREE.CanvasTexture(cv);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+}
+
+function makeWingTexture() {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 256;
+    const ctx = cv.getContext('2d');
+    // UV của ShapeGeometry = toạ độ hình cánh (gốc ở 0,0) → gradient từ gốc ra mép
+    const g = ctx.createRadialGradient(0, 256, 10, 0, 256, 300);
+    g.addColorStop(0, '#1d4ed8');
+    g.addColorStop(0.55, '#3b9bff');
+    g.addColorStop(1, '#a5f3fc');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 9; i++) {
+        const a = 0.15 + (i / 8) * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, 256);
+        ctx.quadraticCurveTo(Math.cos(a) * 120, 256 - Math.sin(a) * 160, Math.cos(a) * 260, 256 - Math.sin(a) * 240);
+        ctx.stroke();
     }
     const t = new THREE.CanvasTexture(cv);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -473,21 +524,27 @@ function buildDragon() {
     const scales = makeScaleTextures();
     const M = {
         gold: new THREE.MeshPhysicalMaterial({
-            color: 0xc8963e, metalness: 0.5, roughness: 0.42, map: scales.map,
-            bumpMap: scales.bump, bumpScale: 0.45, clearcoat: 0.45, clearcoatRoughness: 0.3,
-            sheen: 0.5, sheenColor: new THREE.Color(0x7fd6c2)
+            color: 0xe89a0c, metalness: 0.78, roughness: 0.27, map: scales.map,
+            bumpMap: scales.bump, bumpScale: 0.4, clearcoat: 0.8, clearcoatRoughness: 0.18,
+            iridescence: 0.15, iridescenceIOR: 1.3
         }),
-        goldSmooth: new THREE.MeshPhysicalMaterial({ color: 0xc99a45, metalness: 0.55, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
+        goldSmooth: new THREE.MeshPhysicalMaterial({ color: 0xeea212, metalness: 0.8, roughness: 0.24, clearcoat: 0.9, clearcoatRoughness: 0.15 }),
         belly: new THREE.MeshPhysicalMaterial({ map: makeBellyTexture(), metalness: 0.1, roughness: 0.55, clearcoat: 0.3 }),
         ivory: new THREE.MeshPhysicalMaterial({ color: 0xf2e6cc, metalness: 0.05, roughness: 0.4, clearcoat: 0.8, clearcoatRoughness: 0.2 }),
-        red: new THREE.MeshPhysicalMaterial({ color: 0xb8322b, emissive: 0x3a0806, emissiveIntensity: 0.3, metalness: 0.25, roughness: 0.4, clearcoat: 0.6 }),
+        red: new THREE.MeshPhysicalMaterial({ color: 0x2f7bff, emissive: 0x0b2a6b, emissiveIntensity: 0.35, metalness: 0.3, roughness: 0.3, clearcoat: 0.9 }),
         jade: new THREE.MeshPhysicalMaterial({
-            color: 0x2f9e8f, emissive: 0x0b332d, emissiveIntensity: 0.35, metalness: 0.15, roughness: 0.45,
-            side: THREE.DoubleSide, transparent: true, opacity: 0.9, sheen: 0.6, sheenColor: new THREE.Color(0x9ff2dc)
+            color: 0x38b6ff, emissive: 0x0a3d70, emissiveIntensity: 0.3, metalness: 0.25, roughness: 0.3,
+            side: THREE.DoubleSide, clearcoat: 0.8, sheen: 0.6, sheenColor: new THREE.Color(0xbff3ff)
         }),
-        flame: new THREE.MeshPhysicalMaterial({ color: 0xd9542a, emissive: 0x7a1d00, emissiveIntensity: 0.45, metalness: 0.2, roughness: 0.4, clearcoat: 0.6 }),
+        wing: new THREE.MeshPhysicalMaterial({
+            map: makeWingTexture(), emissive: 0x0b3a80, emissiveIntensity: 0.25, metalness: 0.1, roughness: 0.35,
+            side: THREE.DoubleSide, transparent: true, opacity: 0.92, clearcoat: 0.6, sheen: 0.8, sheenColor: new THREE.Color(0xd6f6ff)
+        }),
+        whisker: new THREE.MeshPhysicalMaterial({ color: 0x7dd8ff, emissive: 0x1a6fb5, emissiveIntensity: 0.4, metalness: 0.2, roughness: 0.3, clearcoat: 1 }),
+        iceTip: new THREE.MeshPhysicalMaterial({ color: 0xbfe9ff, emissive: 0x2a7fd4, emissiveIntensity: 0.35, metalness: 0.1, roughness: 0.15, clearcoat: 1 }),
+        flame: new THREE.MeshPhysicalMaterial({ color: 0x5cc8ff, emissive: 0x1d6fe0, emissiveIntensity: 0.8, metalness: 0.1, roughness: 0.25, clearcoat: 0.8, transparent: true, opacity: 0.95 }),
         white: new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.15, clearcoat: 1 }),
-        iris: new THREE.MeshPhysicalMaterial({ color: 0x6b4a12, emissive: 0x2e1d04, emissiveIntensity: 0.4, roughness: 0.2, clearcoat: 1 }),
+        iris: new THREE.MeshPhysicalMaterial({ map: makeIrisTexture(), emissive: 0x0d3a7a, emissiveIntensity: 0.25, roughness: 0.15, clearcoat: 1 }),
         pupil: new THREE.MeshPhysicalMaterial({ color: 0x0a0604, roughness: 0.1, clearcoat: 1 }),
         shine: new THREE.MeshBasicMaterial({ color: 0xffffff }),
         dark: new THREE.MeshStandardMaterial({ color: 0x3a1206, roughness: 0.6 }),
@@ -539,6 +596,15 @@ function buildDragon() {
         new THREE.MeshBasicMaterial({ color: 0x9be8ff, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false })
     );
     pearlGroup.add(pearlHalo);
+    const motes = [];
+    const moteMat = new THREE.SpriteMaterial({ map: makeRadialTexture([[0, 'rgba(220,245,255,1)'], [0.4, 'rgba(120,200,255,0.6)'], [1, 'rgba(60,140,255,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    for (let k = 0; k < 10; k++) {
+        const m = new THREE.Sprite(moteMat);
+        m.scale.setScalar(0.035 + Math.random() * 0.03);
+        m.userData = { r: 0.17 + Math.random() * 0.08, sp: 0.8 + Math.random() * 1.4, ph: Math.random() * Math.PI * 2, y: (Math.random() - 0.5) * 0.2 };
+        pearlGroup.add(m);
+        motes.push(m);
+    }
     body.add(pearlGroup);
 
     // --- Tay: vai → cánh tay → bàn tay có ngón ---
@@ -550,6 +616,11 @@ function buildDragon() {
         upper.position.set(side * 0.04, -0.12, 0.04);
         upper.rotation.set(-0.6, 0, side * 0.35);
         shoulder.add(upper);
+        const elbowSpike = new THREE.Mesh(spikeGeo, M.jade);
+        elbowSpike.scale.set(0.03, 0.08, 0.02);
+        elbowSpike.position.set(side * 0.1, -0.14, -0.04);
+        elbowSpike.rotation.set(-2.2, 0, -side * 0.8);
+        shoulder.add(elbowSpike);
         const hand = new THREE.Group();
         hand.position.set(side * 0.06, -0.24, 0.14);
         const paw = sphere(0.085, M.goldSmooth);
@@ -667,7 +738,7 @@ function buildDragon() {
         const pivot = new THREE.Group();
         pivot.position.set(side * 0.24, 1.05, -0.36);
         const wing = new THREE.Group();
-        wing.add(new THREE.Mesh(wingGeo, M.jade));
+        wing.add(new THREE.Mesh(wingGeo, M.wing));
         boneCurves.forEach((curve, i) => {
             wing.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, i === 0 ? 0.026 : 0.014, 8, false), M.goldSmooth));
         });
@@ -786,9 +857,14 @@ function buildDragon() {
             const seg = new THREE.Group();
             if (i > 0) seg.position.y = h;
             seg.rotation.x = i === 0 ? 0 : -0.3;
-            const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 14), M.ivory);
+            const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 14), i >= 3 ? M.iceTip : M.ivory);
             mesh.position.y = h / 2;
             seg.add(mesh);
+            if (i < 3) {
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(rb * 0.98, 0.006, 6, 18), M.goldSmooth);
+                ring.rotation.x = Math.PI / 2;
+                seg.add(ring);
+            }
             parent.add(seg);
             parent = seg;
         }
@@ -803,6 +879,27 @@ function buildDragon() {
         ear.rotation.set(0, side * 0.4, -side * 1.15);
         head.add(ear);
     }
+
+    // Vây má xanh
+    for (const side of [-1, 1]) {
+        for (let k = 0; k < 3; k++) {
+            const fin = new THREE.Mesh(spikeGeo, M.jade);
+            fin.scale.set(0.035, 0.12 - k * 0.025, 0.012);
+            fin.position.set(side * (0.47 + k * 0.02), -0.12 - k * 0.06, 0.12 - k * 0.04);
+            fin.rotation.set(0, 0, -side * (1.9 + k * 0.25));
+            head.add(fin);
+        }
+    }
+    // Bờm sau gáy xoè hình quạt
+    const mane = new THREE.Group();
+    for (let k = -2; k <= 2; k++) {
+        const tuft = new THREE.Mesh(spikeGeo, k % 2 ? M.red : M.jade);
+        tuft.scale.set(0.05, 0.26 - Math.abs(k) * 0.03, 0.018);
+        tuft.position.set(k * 0.1, 0.02, -0.42);
+        tuft.rotation.set(-1.9, k * 0.12, k * 0.32);
+        mane.add(tuft);
+    }
+    head.add(mane);
 
     const crest = new THREE.Group();
     for (let i = 0; i < 4; i++) {
@@ -832,7 +929,7 @@ function buildDragon() {
             const r1 = THREE.MathUtils.lerp(0.016, 0.005, (i + 1) / N);
             const seg = new THREE.Group();
             if (i > 0) seg.position.y = len;
-            const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, len, 8), M.red);
+            const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, len, 8), M.whisker);
             mesh.position.y = len / 2;
             seg.add(mesh);
             parent.add(seg);
@@ -851,14 +948,14 @@ function buildDragon() {
     shadow.position.y = 0.005;
     root.add(shadow);
 
-    return { root, body, torso, head, neck, jaw, mouthInside, eyes, arms, legs, wings, tailSegs, tailTip, pearlGroup, pearl, pearlHalo, pearlLight, whiskers, crest, shadow };
+    return { root, body, torso, head, neck, jaw, mouthInside, eyes, arms, legs, wings, tailSegs, tailTip, pearlGroup, pearl, pearlHalo, pearlLight, motes, whiskers, crest, mane, shadow };
 }
 
 // --------------------------------------------------------------------
 // Hệ hạt lửa
 // --------------------------------------------------------------------
 function createFire(scene) {
-    const tex = makeRadialTexture([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,240,200,0.9)'], [0.6, 'rgba(255,140,40,0.4)'], [1, 'rgba(255,60,0,0)']]);
+    const tex = makeRadialTexture([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(210,240,255,0.9)'], [0.6, 'rgba(80,170,255,0.4)'], [1, 'rgba(30,90,255,0)']]);
     const pool = [];
     for (let i = 0; i < 80; i++) {
         const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
@@ -868,11 +965,11 @@ function createFire(scene) {
         scene.add(s);
         pool.push(s);
     }
-    const light = new THREE.PointLight(0xff7a2a, 0, 3, 2);
+    const light = new THREE.PointLight(0x4fb6ff, 0, 3, 2);
     scene.add(light);
-    const cStart = new THREE.Color(0xfff3c4);
-    const cMid = new THREE.Color(0xff8a2a);
-    const cEnd = new THREE.Color(0xb3200a);
+    const cStart = new THREE.Color(0xeafaff);
+    const cMid = new THREE.Color(0x4fb6ff);
+    const cEnd = new THREE.Color(0x2a3fd6);
     let cursor = 0;
 
     return {
@@ -923,11 +1020,6 @@ function createUI() {
         <div class="dragon-hit" tabindex="0" role="button"><svg class="dragon-hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/></svg></div>`;
     document.body.appendChild(pet);
 
-    const launcher = document.createElement('button');
-    launcher.type = 'button';
-    launcher.className = 'dragon-launcher';
-    launcher.innerHTML = '<img class="dragon-avatar" alt=""><span class="dl-label"></span><span class="dl-dot"></span>';
-    document.body.appendChild(launcher);
 
     const chat = document.createElement('section');
     chat.className = 'dragon-chat';
@@ -941,7 +1033,6 @@ function createUI() {
                 <strong class="dc-name"></strong>
                 <span class="dc-status"><i></i><span class="dc-status-text"></span></span>
             </div>
-            <button type="button" class="dc-icon-btn dc-hide"><i class="fas fa-eye-slash"></i></button>
             <button type="button" class="dc-icon-btn dc-close"><i class="fas fa-xmark"></i></button>
         </header>
         <div class="dc-body" role="log" aria-live="polite"></div>
@@ -953,7 +1044,7 @@ function createUI() {
     document.body.appendChild(chat);
 
     return {
-        pet, chat, launcher,
+        pet, chat,
         canvas: pet.querySelector('canvas'),
         hit: pet.querySelector('.dragon-hit'),
         bubble: pet.querySelector('.dragon-bubble'),
@@ -986,7 +1077,7 @@ function init() {
     let sleeping = false;
     let wokenUntil = 0;
     let talkUntil = 0;
-    try { hidden = localStorage.getItem('hvlong_dragon_hidden') === '1'; } catch { /* storage bị chặn */ }
+    try { localStorage.removeItem('hvlong_dragon_hidden'); } catch { /* storage bị chặn */ }
 
     function checkSleep() {
         const h = new Date().getHours();
@@ -1055,17 +1146,10 @@ function init() {
         ui.chat.querySelector('.dc-name').textContent = t.name;
         ui.chat.querySelector('.dc-status-text').textContent = sleeping ? t.sleeping : t.online;
         ui.chat.classList.toggle('is-sleeping', sleeping);
-        ui.launcher.classList.toggle('is-sleeping', sleeping);
         ui.chat.setAttribute('aria-label', t.name);
         ui.input.placeholder = t.placeholder;
         ui.form.querySelector('button').setAttribute('aria-label', t.send);
         ui.chat.querySelector('.dc-close').setAttribute('aria-label', t.close);
-        const hideBtn = ui.chat.querySelector('.dc-hide');
-        hideBtn.setAttribute('aria-label', hidden ? t.showPet : t.hide);
-        hideBtn.title = hidden ? t.showPet : t.hide;
-        hideBtn.innerHTML = hidden ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
-        ui.launcher.querySelector('.dl-label').textContent = t.ask;
-        ui.launcher.setAttribute('aria-label', t.ask);
         ui.hit.setAttribute('aria-label', t.name);
         ui.chips.innerHTML = '';
         t.chips.forEach(([intent, label]) => {
@@ -1151,7 +1235,6 @@ function init() {
         chatOpen = typeof force === 'boolean' ? force : !chatOpen;
         ui.chat.classList.toggle('open', chatOpen);
         ui.chat.setAttribute('aria-hidden', String(!chatOpen));
-        ui.launcher.classList.toggle('active', chatOpen);
         ui.pet.classList.toggle('chatting', chatOpen);
         if (chatOpen) {
             ui.bubble.classList.remove('show');
@@ -1160,17 +1243,9 @@ function init() {
         }
     }
 
-    function setHidden(value) {
-        hidden = value;
-        ui.pet.classList.toggle('is-hidden', hidden || !webgl);
-        if (hidden) ui.bubble.classList.remove('show');
-        try { localStorage.setItem('hvlong_dragon_hidden', hidden ? '1' : '0'); } catch { /* ignore */ }
-        updateHeader();
-    }
-
-    ui.launcher.addEventListener('click', () => toggleChat());
+    ui.pet.classList.toggle('is-hidden', !webgl);
+    window.dragonAssistant = { open: () => toggleChat(true) };
     ui.chat.querySelector('.dc-close').addEventListener('click', () => toggleChat(false));
-    ui.chat.querySelector('.dc-hide').addEventListener('click', () => setHidden(!hidden));
     ui.form.addEventListener('submit', (e) => {
         e.preventDefault();
         ask(ui.input.value);
@@ -1184,7 +1259,6 @@ function init() {
     const pet = {};          // nơi gắn các hàm của phần 3D (fire…)
     checkSleep();
     updateHeader();
-    setHidden(hidden);
     setInterval(checkSleep, 30 * 1000);
     if (!webgl) return;
 
@@ -1192,19 +1266,19 @@ function init() {
     const renderer = new THREE.WebGLRenderer({ canvas: ui.canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.9;
+    renderer.toneMappingExposure = 1.0;
     renderer.setClearColor(0x000000, 0);
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 0.7;
+    scene.environmentIntensity = 0.85;
 
     const camera = new THREE.PerspectiveCamera(26, 1.7, 0.1, 50);
     camera.position.set(0, 1.25, 5.8);
     camera.lookAt(0, 1.08, 0);
 
-    const key = new THREE.DirectionalLight(0xfff1dc, 1.7);
+    const key = new THREE.DirectionalLight(0xfff4e0, 2.1);
     key.position.set(2.5, 4, 3.5);
     scene.add(key);
     const rimViolet = new THREE.DirectionalLight(0x8b6bff, 1.3);
@@ -1213,7 +1287,10 @@ function init() {
     const rimCyan = new THREE.DirectionalLight(0x4cc9ff, 1.1);
     rimCyan.position.set(3, 1, -3);
     scene.add(rimCyan);
-    scene.add(new THREE.HemisphereLight(0xf4f0ff, 0x1d2540, 0.55));
+    scene.add(new THREE.HemisphereLight(0xf8f4ff, 0x2a3a66, 0.8));
+    const fill = new THREE.DirectionalLight(0xbfe3ff, 0.7);
+    fill.position.set(-2, 1.5, 4);
+    scene.add(fill);
 
     const D = buildDragon();
     scene.add(D.root);
@@ -1236,13 +1313,14 @@ function init() {
     }
 
     // ---- Kích thước & vị trí ----
-    let size = 130;
+    let size = 104;
     let W = 0;
     let H = 0;
-    const minCx = () => W / 2;
-    const maxCx = () => Math.max(minCx(), window.innerWidth - W / 2 - (window.innerWidth < 640 ? 0 : 40));
+    // Rồng sống ở lề phải: phạm vi đi dạo ~ 1/3 bên phải màn hình
+    const maxCx = () => window.innerWidth - W / 2 + size * 0.25;
+    const minCx = () => Math.min(maxCx(), Math.max(W / 2, window.innerWidth * (window.innerWidth < 640 ? 0.45 : 0.66)));
     function resize() {
-        size = window.innerWidth < 640 ? 92 : window.innerWidth < 1024 ? 112 : 130;
+        size = window.innerWidth < 640 ? 74 : window.innerWidth < 1024 ? 92 : 104;
         W = Math.round(size * 1.9);
         H = Math.round(size * 1.2);
         ui.pet.style.setProperty('--dragon-size', `${size}px`);
@@ -1253,10 +1331,10 @@ function init() {
         ui.canvas.style.height = `${H}px`;
         camera.aspect = W / H;
         camera.updateProjectionMatrix();
-        cx = THREE.MathUtils.clamp(cx || minCx() + 10, minCx(), maxCx());
+        cx = THREE.MathUtils.clamp(cx || maxCx(), minCx(), maxCx());
     }
     resize();
-    cx = minCx() + 10;
+    cx = maxCx();
     window.addEventListener('resize', resize);
 
     // ---- Hành vi ----
@@ -1405,7 +1483,7 @@ function init() {
 
         // --- Hướng quay ---
         const moving = speed > 6;
-        let targetFacing = moving ? dir * 0.95 : (chatOpen ? 0.15 : 0.1 * Math.sin(time * 0.4));
+        let targetFacing = moving ? dir * 0.95 : (chatOpen ? -0.2 : -0.28 + 0.1 * Math.sin(time * 0.4));
         if (act === 'fire') targetFacing = action.side * 0.9;
         facing = damp(facing, targetFacing, 6, dt);
         D.root.rotation.y = facing;
@@ -1454,6 +1532,13 @@ function init() {
         D.pearlGroup.position.y = 0.8 + Math.sin(time * 2.4) * 0.035 * awake - sleepBlend * 0.08;
         D.pearlGroup.position.x = Math.sin(time * 1.2) * 0.03 * awake;
         D.pearl.rotation.y = time * 1.2;
+        D.motes.forEach((m) => {
+            const u = m.userData;
+            const a = time * u.sp + u.ph;
+            m.position.set(Math.cos(a) * u.r, u.y + Math.sin(time * 2 + u.ph) * 0.04, Math.sin(a) * u.r);
+            m.material.opacity = 0.6 + Math.sin(time * 4 + u.ph) * 0.4;
+        });
+        D.mane.rotation.x = Math.sin(time * 2.2) * 0.06 + (moving ? 0.1 : 0);
         D.pearlHalo.lookAt(camera.position);
         D.pearlHalo.scale.setScalar(1 + Math.sin(time * 3) * 0.12);
         D.pearlLight.intensity = 0.9 + Math.sin(time * 3) * 0.3;

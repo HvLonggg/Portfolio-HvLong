@@ -1,0 +1,9 @@
+# Ảnh cá nhân: không đưa lên GitHub, chỉ deploy trực tiếp từ máy lên Vercel (CLI)
+images/*
+!images/placeholder.svg
+
+# Vercel CLI
+.vercel/
+
+# File test cục bộ
+_dragon_test.html

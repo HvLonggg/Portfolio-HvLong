@@ -45,6 +45,10 @@ body {
 body.language-fading { opacity: 0.62; }
 button, input, textarea, select { font-family: inherit; }
 img { max-width: 100%; }
+/* Chặn kéo ảnh, bôi chọn và menu "Lưu ảnh" khi nhấn giữ trên iOS/Android */
+img, .card-img-wrap, .slide-media, .lb-stage, .modal-img-main-wrap, .avatar-container {
+    -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
 ::selection { background: rgba(139, 92, 246, 0.45); color: #fff; }
 
 ::-webkit-scrollbar { width: 10px; }

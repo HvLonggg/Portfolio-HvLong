@@ -1176,6 +1176,22 @@ document.querySelectorAll('a[href^="tel:"], a[href^="sms:"]').forEach((a) => {
 
 document.getElementById('footerDragon')?.addEventListener('click', () => window.dragonAssistant?.open());
 
+// ==========================================
+// 13. CHẶN TẢI ẢNH (chuột phải, kéo thả, nhấn giữ, Ctrl+S)
+// Lưu ý: chỉ ngăn thao tác thông thường — không thể chặn tuyệt đối
+// vì trình duyệt luôn phải tải ảnh về để hiển thị.
+// ==========================================
+const PROTECTED_MEDIA = 'img, .card-img-wrap, .slide-media, .lb-stage, .modal-img-main-wrap, .avatar-container, .gallery-thumb, .lb-thumbs';
+document.addEventListener('contextmenu', (e) => {
+    if (e.target.closest(PROTECTED_MEDIA)) e.preventDefault();
+});
+document.addEventListener('dragstart', (e) => {
+    if (e.target.closest(PROTECTED_MEDIA)) e.preventDefault();
+});
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') e.preventDefault();
+});
+
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
